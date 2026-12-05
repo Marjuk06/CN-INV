@@ -1,16 +1,23 @@
-const CACHE_NAME = 'marjuk-invoice-v1'
+const CACHE_NAME = 'marjuk-invoice-v2'
 const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
+  '/favicon.svg',
+  '/favicon.ico',
+  '/favicon-light-48x48.png',
+  '/favicon-dark-48x48.png',
   '/icon-192.png',
   '/icon-512.png',
+  '/icon-maskable-192.png',
+  '/icon-maskable-512.png',
   '/apple-touch-icon.png',
+  '/icons.svg',
+  '/og-image.png',
   '/logo_marjukamin_light.png',
   '/logo_marjukamin_dark.png',
   '/logo_marjukamin_light.webp',
   '/logo_marjukamin_dark.webp',
-  '/favicon.ico',
 ]
 
 self.addEventListener('install', (event) => {

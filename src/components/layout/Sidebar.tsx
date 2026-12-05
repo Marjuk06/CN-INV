@@ -1,6 +1,7 @@
 import React from 'react'
 import { useTheme } from '../../context/ThemeContext'
 import { useInvoice } from '../../context/InvoiceContext'
+import { AppLogoIcon } from '../common/AppLogoIcon'
 import {
   LayoutDashboard,
   FileText,
@@ -55,10 +56,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* Logo & Brand Header */}
         <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-[#3b111a]">
           <div className="flex items-center gap-2.5">
-            <img
-              src={theme === 'dark' ? '/logo_marjukamin_dark.webp' : '/logo_marjukamin_light.webp'}
-              alt="Marjuk Amin"
-              className="w-9 h-9 rounded-xl object-cover shadow-sm ring-1 ring-black/5 dark:ring-white/10"
+            <AppLogoIcon
+              className="w-9 h-9 rounded-xl shadow-sm shrink-0"
+              title="Invoice Studio"
             />
             <div>
               <div className="font-extrabold text-sm tracking-tight text-zinc-900 dark:text-[#fcf8f9] leading-tight">
@@ -155,14 +155,28 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* Company Profile Area */}
         <div className="p-2.5 rounded-xl bg-zinc-50 dark:bg-[#1a060c] border border-zinc-100 dark:border-[#3b111a] flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-lg bg-brand-light text-brand-primary flex items-center justify-center shrink-0">
-            <Building2 className="w-3.5 h-3.5" />
-          </div>
+          {company.logoUrl ? (
+            <img
+              src={
+                company.logoUrl === '/logo_marjukamin_light.png' && theme === 'dark'
+                  ? '/logo_marjukamin_dark.webp'
+                  : company.logoUrl
+              }
+              alt={company.name}
+              className="w-7 h-7 rounded-lg object-cover shrink-0 ring-1 ring-black/5 dark:ring-white/10"
+            />
+          ) : (
+            <div className="w-7 h-7 rounded-lg bg-brand-light text-brand-primary flex items-center justify-center shrink-0">
+              <Building2 className="w-3.5 h-3.5" />
+            </div>
+          )}
           <div className="min-w-0 flex-1">
             <div className="text-xs font-bold text-zinc-900 dark:text-[#fcf8f9] truncate">
               {company.name}
             </div>
-            <div className="text-[10px] text-zinc-400 dark:text-[#a69096] truncate">{company.email}</div>
+            <div className="text-[10px] text-zinc-400 dark:text-[#a69096] truncate">
+              {company.email}
+            </div>
           </div>
         </div>
       </div>
