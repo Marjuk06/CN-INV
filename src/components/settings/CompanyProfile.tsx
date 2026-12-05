@@ -2,12 +2,13 @@ import React, { useRef, useState, useEffect } from 'react'
 import { Company } from '../../types/invoice'
 import { useInvoice } from '../../context/InvoiceContext'
 import { useToast } from '../../context/ToastContext'
-import { Upload, Trash2, Building, Globe, Mail, Phone, MapPin, Save } from 'lucide-react'
+import { Upload, Trash2, Save, PenTool } from 'lucide-react'
 
 export const CompanyProfile: React.FC = () => {
   const { company, updateCompany, settings, updateSettings } = useInvoice()
-  const { success, error } = useToast()
+  const { error } = useToast()
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const signatureInputRef = useRef<HTMLInputElement>(null)
 
   const [localCompany, setLocalCompany] = useState<Company>(company)
   const [localSettings, setLocalSettings] = useState(settings)
@@ -44,6 +45,29 @@ export const CompanyProfile: React.FC = () => {
 
   const handleRemoveLogo = () => {
     setLocalCompany(prev => ({ ...prev, logoUrl: undefined }))
+    setIsDirty(true)
+  }
+
+  const handleSignatureUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    if (file.size > 2 * 1024 * 1024) {
+      error('Signature image must be under 2MB.')
+      return
+    }
+
+    const reader = new FileReader()
+    reader.onload = (event) => {
+      const base64 = event.target?.result as string
+      setLocalCompany(prev => ({ ...prev, signatureUrl: base64 }))
+      setIsDirty(true)
+    }
+    reader.readAsDataURL(file)
+  }
+
+  const handleRemoveSignature = () => {
+    setLocalCompany(prev => ({ ...prev, signatureUrl: undefined }))
     setIsDirty(true)
   }
 
@@ -115,6 +139,59 @@ export const CompanyProfile: React.FC = () => {
         </div>
         <p className="text-[11px] text-zinc-400">
           Supported formats: PNG, JPG, SVG, WebP (Max 3MB). Aspect ratio is always preserved.
+        </p>
+      </div>
+
+      {/* Authorized Signature Upload */}
+      <div className="p-4 bg-zinc-50 dark:bg-[#1a060c] rounded-xl border border-zinc-200 dark:border-[#4b1622] space-y-3">
+        <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-200 flex items-center gap-1.5">
+          <PenTool className="w-3.5 h-3.5 text-brand-primary" />
+          <span>Authorized Signature Image</span>
+        </label>
+        <div className="flex flex-col sm:flex-row items-center gap-4">
+          <div className="w-48 h-16 bg-white dark:bg-[#15060b] rounded-xl border border-zinc-200 dark:border-[#4b1622] flex items-center justify-center p-2 overflow-hidden shadow-xs">
+            {localCompany.signatureUrl ? (
+              <img
+                src={localCompany.signatureUrl}
+                alt="Authorized Signature"
+                className="max-h-full max-w-full object-contain"
+              />
+            ) : (
+              <span className="text-xs font-medium text-zinc-400">No Signature Uploaded</span>
+            )}
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <input
+              type="file"
+              ref={signatureInputRef}
+              accept="image/*"
+              onChange={handleSignatureUpload}
+              className="hidden"
+            />
+            <button
+              type="button"
+              onClick={() => signatureInputRef.current?.click()}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-brand-primary hover:bg-brand-hover text-white text-xs font-semibold rounded-lg shadow-sm transition-all"
+            >
+              <Upload className="w-4 h-4" />
+              <span>{localCompany.signatureUrl ? 'Change Signature' : 'Upload Signature'}</span>
+            </button>
+
+            {localCompany.signatureUrl && (
+              <button
+                type="button"
+                onClick={handleRemoveSignature}
+                className="inline-flex items-center gap-1.5 px-3 py-2 bg-zinc-100 dark:bg-[#1a060c] hover:bg-rose-50 dark:hover:bg-rose-950/40 text-zinc-600 dark:text-[#a69096] hover:text-rose-600 text-xs font-medium rounded-lg transition-colors"
+              >
+                <Trash2 className="w-4 h-4" />
+                <span>Remove</span>
+              </button>
+            )}
+          </div>
+        </div>
+        <p className="text-[11px] text-zinc-400">
+          Transparent PNG recommended (e.g. 300×80px). Automatically appears on all new &amp; updated invoices.
         </p>
       </div>
 

@@ -23,8 +23,8 @@ export const ShareModal: React.FC<ShareModalProps> = ({
   const { success } = useToast()
   const [copied, setCopied] = useState(false)
 
-  // Public customer URL using hash route so it works in both dev & static deployment
-  const publicUrl = `${window.location.origin}${window.location.pathname}#/invoice/${invoice.id}`
+  // Clean public customer URL on main domain (marjukamin.com)
+  const publicUrl = `https://marjukamin.com/invoice/${encodeURIComponent(invoice.invoiceNumber)}`
 
   const customerName = invoice.customerSnapshot.name || 'Valued Customer'
   const formattedAmount = formatCurrency(invoice.grandTotal, invoice.currency)

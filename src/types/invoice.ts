@@ -31,6 +31,7 @@ export interface Company {
   binVat?: string
   primaryColor?: string
   documentTitle?: string
+  signatureUrl?: string
 }
 
 export interface Customer {
@@ -73,6 +74,18 @@ export interface PaymentRecord {
   method: 'Bank Transfer' | 'bKash' | 'Nagad' | 'Cash' | 'Card' | 'Other'
   transactionId?: string
   notes?: string
+  milestoneId?: string
+}
+
+export interface PaymentMilestone {
+  id: string
+  title: string
+  percentage: number
+  amount: number
+  dueDate: string
+  status: 'Pending' | 'Paid'
+  paidDate?: string
+  reminderSentAt?: string
 }
 
 export interface PaymentSettings {
@@ -127,6 +140,8 @@ export interface Invoice {
   amountInWords: string
   
   payments: PaymentRecord[]
+  milestones?: PaymentMilestone[]
+  nextReminderDate?: string
   paidAmount: number
   remainingBalance: number
   

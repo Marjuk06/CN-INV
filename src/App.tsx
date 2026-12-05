@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react'
-import { ToastProvider, useToast } from './context/ToastContext'
+import { ToastProvider } from './context/ToastContext'
 import { ThemeProvider } from './context/ThemeContext'
+import { AuthProvider, useAuth } from './context/AuthContext'
 import { InvoiceProvider, useInvoice } from './context/InvoiceContext'
+import { LoginScreen } from './components/auth/LoginScreen'
 import { AppShell } from './components/layout/AppShell'
 import { NavTab } from './components/layout/Sidebar'
 import { DashboardView } from './components/dashboard/DashboardView'
@@ -209,11 +211,33 @@ export function App() {
   return (
     <ThemeProvider>
       <ToastProvider>
-        <InvoiceProvider>
-          <AppContent />
-        </InvoiceProvider>
+        <AuthProvider>
+          <AuthGate />
+        </AuthProvider>
       </ToastProvider>
     </ThemeProvider>
+  )
+}
+
+const AuthGate: React.FC = () => {
+  const { user, loading, isAuthEnabled } = useAuth()
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#fcfafa] dark:bg-[#0d0406] text-zinc-600 dark:text-[#a69096] text-xs font-medium">
+        Loading workspace...
+      </div>
+    )
+  }
+
+  if (isAuthEnabled && !user) {
+    return <LoginScreen />
+  }
+
+  return (
+    <InvoiceProvider>
+      <AppContent />
+    </InvoiceProvider>
   )
 }
 

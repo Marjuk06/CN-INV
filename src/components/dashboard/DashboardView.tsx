@@ -3,6 +3,7 @@ import { Invoice } from '../../types/invoice'
 import { DashboardStats } from './DashboardStats'
 import { RevenueChart } from './RevenueChart'
 import { RecentInvoices } from './RecentInvoices'
+import { DueRemindersCard } from './DueRemindersCard'
 import { Users, Layers, Palette, ArrowRight } from 'lucide-react'
 
 interface DashboardViewProps {
@@ -28,6 +29,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     <div className="space-y-6">
       {/* Top Banner & Stats */}
       <DashboardStats invoices={invoices} onCreateInvoice={onCreateInvoice} />
+
+      {/* Upcoming & Overdue Dues */}
+      <DueRemindersCard
+        invoices={invoices}
+        onSelectInvoice={onSelectInvoice}
+        onSendReminder={onShareInvoice}
+      />
 
       {/* Analytics & Settlement Health */}
       <RevenueChart invoices={invoices} />

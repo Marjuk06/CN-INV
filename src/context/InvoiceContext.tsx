@@ -11,8 +11,10 @@ import {
   Service,
 } from '../types/invoice'
 import { storageService } from '../services/storage'
+import { supabaseSync } from '../services/supabaseSync'
 import { amountToWords } from '../services/currency'
 import { useToast } from './ToastContext'
+import { useAuth } from './AuthContext'
 
 interface InvoiceContextType {
   invoices: Invoice[]
@@ -55,6 +57,7 @@ const InvoiceContext = createContext<InvoiceContextType | undefined>(undefined)
 
 export const InvoiceProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const { success, error, info } = useToast()
+  const { user } = useAuth()
 
   const [invoices, setInvoices] = useState<Invoice[]>(() => storageService.getInvoices())
   const [customers, setCustomers] = useState<Customer[]>(() => storageService.getCustomers())
@@ -63,6 +66,38 @@ export const InvoiceProvider: React.FC<{ children: ReactNode }> = ({ children })
   const [settings, setSettings] = useState<InvoiceSettings>(() => storageService.getInvoiceSettings())
   const [paymentSettings, setPaymentSettings] = useState<PaymentSettings>(() => storageService.getPaymentSettings())
   const [activeInvoice, setActiveInvoice] = useState<Invoice | null>(null)
+
+  // Hydrate workspace from Supabase when authenticated
+  useEffect(() => {
+    if (!user?.id) return
+    let cancelled = false
+
+    supabaseSync.fetchAll(user.id).then((cloud) => {
+      if (cancelled || !cloud) return
+      if (cloud.company && Object.keys(cloud.company).length > 0) {
+        setCompany((prev) => ({ ...prev, ...cloud.company }))
+      }
+      if (cloud.invoiceSettings && Object.keys(cloud.invoiceSettings).length > 0) {
+        setSettings((prev) => ({ ...prev, ...cloud.invoiceSettings }))
+      }
+      if (cloud.paymentSettings && Object.keys(cloud.paymentSettings).length > 0) {
+        setPaymentSettings((prev) => ({ ...prev, ...cloud.paymentSettings }))
+      }
+      if (cloud.customers && cloud.customers.length > 0) {
+        setCustomers(cloud.customers)
+      }
+      if (cloud.services && cloud.services.length > 0) {
+        setServices(cloud.services)
+      }
+      if (cloud.invoices && cloud.invoices.length > 0) {
+        setInvoices(cloud.invoices)
+      }
+    })
+
+    return () => {
+      cancelled = true
+    }
+  }, [user?.id])
 
   // Synchronize state changes to localStorage
   useEffect(() => {
@@ -227,12 +262,18 @@ export const InvoiceProvider: React.FC<{ children: ReactNode }> = ({ children })
         terms: settings.defaultTerms,
         authorizedBy: 'Marjuk Amin',
         designation: 'Software Developer',
+        signatureUrl: company.signatureUrl,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       }
 
       setInvoices((prev) => [newInvoice, ...prev])
-      setSettings((prev) => ({ ...prev, nextInvoiceNumber: prev.nextInvoiceNumber + 1 }))
+      const nextSettings = { ...settings, nextInvoiceNumber: settings.nextInvoiceNumber + 1 }
+      setSettings(nextSettings)
+      if (user?.id) {
+        supabaseSync.upsertInvoice(user.id, newInvoice)
+        supabaseSync.saveWorkspaceSettings(user.id, company, nextSettings, paymentSettings)
+      }
       setActiveInvoice(newInvoice)
       success(`Invoice ${invNumber} created as Draft.`)
       return newInvoice

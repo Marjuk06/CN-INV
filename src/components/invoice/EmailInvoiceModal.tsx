@@ -36,7 +36,7 @@ export const EmailInvoiceModal: React.FC<EmailInvoiceModalProps> = ({
 
   const customerName = invoice.customerSnapshot.name || 'Valued Client'
   const formattedAmount = formatCurrency(invoice.grandTotal, invoice.currency)
-  const publicUrl = `${window.location.origin}${window.location.pathname}#/invoice/${invoice.id}`
+  const publicUrl = `https://marjukamin.com/invoice/${encodeURIComponent(invoice.invoiceNumber)}`
 
   const [recipientEmail, setRecipientEmail] = useState(
     invoice.customerSnapshot.email || ''
