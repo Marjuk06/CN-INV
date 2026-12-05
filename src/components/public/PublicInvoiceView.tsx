@@ -1,10 +1,10 @@
 import React, { useState } from 'react'
 import { Invoice } from '../../types/invoice'
-import { CodenestModern } from '../templates/CodenestModern'
-import { CodenestClassic } from '../templates/CodenestClassic'
-import { CodenestMinimal } from '../templates/CodenestMinimal'
-import { CodenestCorporate } from '../templates/CodenestCorporate'
-import { CodenestDarkAccent } from '../templates/CodenestDarkAccent'
+import { ModernTemplate } from '../templates/ModernTemplate'
+import { ClassicTemplate } from '../templates/ClassicTemplate'
+import { MinimalTemplate } from '../templates/MinimalTemplate'
+import { CorporateTemplate } from '../templates/CorporateTemplate'
+import { DarkAccentTemplate } from '../templates/DarkAccentTemplate'
 import { generateInvoicePDF } from '../../services/pdfGenerator'
 import { printInvoice } from '../../services/printService'
 import { Download, Printer, ShieldCheck, ArrowLeft } from 'lucide-react'
@@ -59,22 +59,22 @@ export const PublicInvoiceView: React.FC<PublicInvoiceViewProps> = ({ invoice, o
 
   const renderTemplate = () => {
     switch (invoice.templateId) {
-      case 'codenest-classic':
-        return <CodenestClassic invoice={invoice} />
-      case 'codenest-minimal':
-        return <CodenestMinimal invoice={invoice} />
-      case 'codenest-corporate':
-        return <CodenestCorporate invoice={invoice} />
-      case 'codenest-dark-accent':
-        return <CodenestDarkAccent invoice={invoice} />
-      case 'codenest-modern':
+      case 'classic':
+        return <ClassicTemplate invoice={invoice} />
+      case 'minimal':
+        return <MinimalTemplate invoice={invoice} />
+      case 'corporate':
+        return <CorporateTemplate invoice={invoice} />
+      case 'dark-accent':
+        return <DarkAccentTemplate invoice={invoice} />
+      case 'modern':
       default:
-        return <CodenestModern invoice={invoice} />
+        return <ModernTemplate invoice={invoice} />
     }
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col selection:bg-sky-500 selection:text-white">
+    <div className="min-h-screen bg-slate-100 flex flex-col selection:bg-brand-primary selection:text-white">
       {/* Top Customer Action Bar (Hidden during print) */}
       <header className="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 py-3 shadow-xs">
         <div className="max-w-4xl mx-auto flex items-center justify-between gap-4">
@@ -110,7 +110,7 @@ export const PublicInvoiceView: React.FC<PublicInvoiceViewProps> = ({ invoice, o
               type="button"
               disabled={isExporting}
               onClick={handleDownload}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-sky-600 hover:bg-sky-700 disabled:opacity-50 text-white text-xs font-semibold rounded-lg shadow-sm shadow-sky-600/20 transition-all"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-brand-primary hover:bg-brand-hover disabled:opacity-50 text-white text-xs font-semibold rounded-lg shadow-sm shadow-brand-glow transition-all"
             >
               <Download className="w-3.5 h-3.5" />
               <span>{isExporting ? 'Preparing...' : 'Download PDF'}</span>

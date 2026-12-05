@@ -62,20 +62,20 @@ export const ToastProvider: React.FC<{ children: ReactNode }> = ({ children }) =
             success: <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />,
             error: <AlertCircle className="w-5 h-5 text-rose-500 shrink-0 mt-0.5" />,
             warning: <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />,
-            info: <Info className="w-5 h-5 text-sky-500 shrink-0 mt-0.5" />,
+            info: <Info className="w-5 h-5 text-brand-primary shrink-0 mt-0.5" />,
           }
 
           const borders = {
             success: 'border-emerald-200 dark:border-emerald-800/50 bg-emerald-50/90 dark:bg-emerald-950/80',
             error: 'border-rose-200 dark:border-rose-800/50 bg-rose-50/90 dark:bg-rose-950/80',
             warning: 'border-amber-200 dark:border-amber-800/50 bg-amber-50/90 dark:bg-amber-950/80',
-            info: 'border-sky-200 dark:border-sky-800/50 bg-sky-50/90 dark:bg-sky-950/80',
+            info: 'border-brand-primary/25 dark:border-brand-primary/30 bg-brand-light/90 dark:bg-rose-950/80',
           }
 
           return (
             <div
               key={t.id}
-              className={`pointer-events-auto flex items-start gap-3 p-3.5 rounded-xl border shadow-lg backdrop-blur-md transition-all transform translate-y-0 text-slate-800 dark:text-slate-100 ${borders[t.type]}`}
+              className={`pointer-events-auto flex items-start gap-3 p-3.5 rounded-xl border shadow-lg backdrop-blur-md transition-all transform translate-y-0 text-zinc-800 dark:text-[#fcf8f9] ${borders[t.type]}`}
             >
               {icons[t.type]}
               <div className="flex-1 min-w-0 text-xs">
@@ -84,7 +84,7 @@ export const ToastProvider: React.FC<{ children: ReactNode }> = ({ children }) =
               </div>
               <button
                 onClick={() => removeToast(t.id)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors p-0.5"
+                className="text-zinc-400 hover:text-zinc-600 dark:hover:text-[#fcf8f9] transition-colors p-0.5"
                 aria-label="Close notification"
               >
                 <X className="w-4 h-4" />

@@ -7,7 +7,7 @@ interface TemplateProps {
   invoice: Invoice
 }
 
-export const CodenestDarkAccent: React.FC<TemplateProps> = ({ invoice }) => {
+export const DarkAccentTemplate: React.FC<TemplateProps> = ({ invoice }) => {
   const company = invoice.companySnapshot
   const customer = invoice.customerSnapshot
   const payment = invoice.paymentSnapshot
@@ -91,7 +91,7 @@ export const CodenestDarkAccent: React.FC<TemplateProps> = ({ invoice }) => {
             <div className="font-bold text-slate-900 print:text-sm">{company.name}</div>
             <p>{company.address}</p>
             <p>{company.city}, {company.country}</p>
-            <p>{company.email} • {company.phone}</p>
+            <p>{[company.email, company.phone].filter(Boolean).join(' • ')}</p>
             {company.binVat && <p className="text-[11px] text-slate-400 print:text-[9px]">BIN/VAT: {company.binVat}</p>}
           </div>
         </div>
@@ -183,7 +183,7 @@ export const CodenestDarkAccent: React.FC<TemplateProps> = ({ invoice }) => {
             <span className="font-bold text-[11px] uppercase tracking-wider text-slate-900 block mb-1 print:text-[9.5px] print:mb-0.5">
               Payment Information
             </span>
-            <p>Bank: <strong className="text-slate-800">{payment.bankName}</strong></p>
+            {payment.bankName && <p>Bank: <strong className="text-slate-800">{payment.bankName}</strong></p>}
             <p>A/C Name: {payment.accountName}</p>
             <p>A/C Number: <strong className="font-mono text-slate-900">{payment.accountNumber}</strong></p>
             <p>Branch: {payment.branch} • Routing: {payment.routingNumber}</p>

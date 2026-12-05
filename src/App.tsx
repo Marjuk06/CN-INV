@@ -13,7 +13,6 @@ import { TemplateGallery } from './components/templates/TemplateGallery'
 import { SettingsView } from './components/settings/SettingsView'
 import { PublicInvoiceView } from './components/public/PublicInvoiceView'
 import { ShareModal } from './components/invoice/ShareModal'
-import { generateInvoicePDF } from './services/pdfGenerator'
 import { printInvoice } from './services/printService'
 import { Customer, Invoice } from './types/invoice'
 
@@ -34,8 +33,6 @@ const AppContent: React.FC = () => {
     updateService,
     deleteService,
   } = useInvoice()
-
-  const { success, error } = useToast()
 
   const [currentTab, setCurrentTab] = useState<NavTab>('dashboard')
   const [publicInvoiceId, setPublicInvoiceId] = useState<string | null>(null)
@@ -129,7 +126,7 @@ const AppContent: React.FC = () => {
   // Dedicated Invoice Editor with Live Split-Screen Preview
   if (activeInvoice) {
     return (
-      <div className="h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 print:!bg-white print:!bg-none print:!min-h-0 print:!h-auto print:!p-0 print:!m-0">
+      <div className="h-screen bg-[#fcfafa] dark:bg-[#0d0406] text-zinc-900 dark:text-[#fcf8f9] print:!bg-white print:!bg-none print:!min-h-0 print:!h-auto print:!p-0 print:!m-0">
         <InvoiceEditor
           invoice={activeInvoice}
           onBack={() => {

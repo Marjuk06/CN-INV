@@ -50,20 +50,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
   ]
 
   const sidebarContent = (
-    <div className="flex flex-col h-full justify-between p-4 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl border-r border-slate-200/50 dark:border-slate-800/50 selection:bg-brand-primary selection:text-white">
+    <div className="flex flex-col h-full justify-between p-4 bg-white/80 dark:bg-[#15060b]/90 backdrop-blur-xl border-r border-zinc-200/70 dark:border-[#3b111a] selection:bg-brand-primary selection:text-white">
       <div className="space-y-6">
         {/* Logo & Brand Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800/80">
+        <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-[#3b111a]">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-brand-primary flex items-center justify-center text-white font-black text-base shadow-sm shadow-brand-glow">
-              CN
-            </div>
+            <img
+              src={theme === 'dark' ? '/logo_marjukamin_dark.webp' : '/logo_marjukamin_light.webp'}
+              alt="Marjuk Amin"
+              className="w-9 h-9 rounded-xl object-cover shadow-sm ring-1 ring-black/5 dark:ring-white/10"
+            />
             <div>
-              <div className="font-extrabold text-sm tracking-tight text-slate-900 dark:text-white leading-tight">
+              <div className="font-extrabold text-sm tracking-tight text-zinc-900 dark:text-[#fcf8f9] leading-tight">
                 {company.name}
               </div>
               <div className="text-[10px] font-semibold text-brand-primary tracking-wider uppercase">
-                Invoice SaaS
+                Invoice Studio
               </div>
             </div>
           </div>
@@ -72,7 +74,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <button
               type="button"
               onClick={onCloseMobile}
-              className="lg:hidden p-1.5 text-slate-400 hover:text-slate-600 rounded-lg"
+              className="lg:hidden p-1.5 text-zinc-400 hover:text-zinc-600 rounded-lg"
               aria-label="Close menu"
             >
               <X className="w-5 h-5" />
@@ -108,11 +110,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 className={`w-full flex items-center justify-between px-3 py-2 text-xs font-medium rounded-xl transition-all ${
                   isActive
                     ? 'bg-brand-light text-brand-primary font-semibold border border-brand-primary/20'
-                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-900/50 hover:text-slate-900 dark:hover:text-slate-100'
+                    : 'text-zinc-600 dark:text-[#a69096] hover:bg-zinc-100/50 dark:hover:bg-zinc-900/50 hover:text-zinc-950 dark:hover:text-slate-100'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <span className={isActive ? 'text-brand-primary' : 'text-slate-400'}>
+                  <span className={isActive ? 'text-brand-primary' : 'text-zinc-400'}>
                     {item.icon}
                   </span>
                   <span>{item.label}</span>
@@ -122,7 +124,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono ${
                       isActive
                         ? 'bg-brand-primary/20 text-brand-primary'
-                        : 'bg-slate-100 dark:bg-slate-800/50 text-slate-500'
+                        : 'bg-zinc-100 dark:bg-[#1a060c] text-zinc-500'
                     }`}
                   >
                     {item.badge}
@@ -135,32 +137,32 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Bottom Profile & Theme Toggle */}
-      <div className="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+      <div className="space-y-3 pt-4 border-t border-zinc-100 dark:border-[#3b111a]">
         {/* Theme Switcher Button */}
         <button
           type="button"
           onClick={toggleTheme}
-          className="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800/80 rounded-xl transition-colors"
+          className="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-zinc-600 dark:text-[#a69096] bg-zinc-50 dark:bg-[#1a060c] hover:bg-zinc-100 dark:hover:bg-[#220810] rounded-xl transition-colors"
         >
           <div className="flex items-center gap-2">
             {theme === 'dark' ? <Moon className="w-3.5 h-3.5 text-brand-primary" /> : <Sun className="w-3.5 h-3.5 text-amber-500" />}
             <span>{theme === 'dark' ? 'Dark Mode' : 'Light Mode'}</span>
           </div>
-          <span className="text-[10px] uppercase tracking-wider text-slate-400 font-mono">
+          <span className="text-[10px] uppercase tracking-wider text-zinc-400 font-mono">
             Toggle
           </span>
         </button>
 
         {/* Company Profile Area */}
-        <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800/80 flex items-center gap-2.5">
+        <div className="p-2.5 rounded-xl bg-zinc-50 dark:bg-[#1a060c] border border-zinc-100 dark:border-[#3b111a] flex items-center gap-2.5">
           <div className="w-7 h-7 rounded-lg bg-brand-light text-brand-primary flex items-center justify-center shrink-0">
             <Building2 className="w-3.5 h-3.5" />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+            <div className="text-xs font-bold text-zinc-900 dark:text-[#fcf8f9] truncate">
               {company.name}
             </div>
-            <div className="text-[10px] text-slate-400 truncate">{company.email}</div>
+            <div className="text-[10px] text-zinc-400 dark:text-[#a69096] truncate">{company.email}</div>
           </div>
         </div>
       </div>
@@ -178,10 +180,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {isOpenMobile && (
         <div className="no-print fixed inset-0 z-50 lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
             onClick={onCloseMobile}
           />
-          <div className="relative w-64 max-w-[80vw] h-full bg-white dark:bg-slate-950 z-10 shadow-2xl">
+          <div className="relative w-64 max-w-[80vw] h-full bg-white dark:bg-[#0d0406] z-10 shadow-2xl">
             {sidebarContent}
           </div>
         </div>

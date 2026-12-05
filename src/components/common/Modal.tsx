@@ -56,26 +56,26 @@ export const Modal: React.FC<ModalProps> = ({
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
         onClick={onClose}
       />
 
       {/* Dialog card */}
       <div
-        className={`relative bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 w-full ${maxWMap[maxWidth]} p-6 z-10 transition-all transform duration-200 my-8`}
+        className={`relative bg-white dark:bg-[#15060b] rounded-2xl shadow-2xl border border-zinc-200 dark:border-[#3b111a] w-full ${maxWMap[maxWidth]} p-6 z-10 transition-all transform duration-200 my-8`}
       >
-        <div className="flex items-start justify-between mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div className="flex items-start justify-between mb-4 pb-3 border-b border-zinc-100 dark:border-[#3b111a]">
           <div>
-            <h3 id="modal-title" className="text-lg font-semibold text-slate-900 dark:text-white">
+            <h3 id="modal-title" className="text-lg font-semibold text-zinc-950 dark:text-white">
               {title}
             </h3>
             {subtitle && (
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{subtitle}</p>
+              <p className="text-xs text-zinc-500 dark:text-[#a69096] mt-0.5">{subtitle}</p>
             )}
           </div>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="text-zinc-400 hover:text-zinc-600 dark:hover:text-[#fcf8f9] p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-[#220810] transition-colors"
             aria-label="Close dialog"
           >
             <X className="w-5 h-5" />

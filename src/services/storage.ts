@@ -9,12 +9,12 @@ import {
 } from './seedData'
 
 const STORAGE_KEYS = {
-  INVOICES: 'codenest_invoices_v2',
-  CUSTOMERS: 'codenest_customers_v2',
-  SERVICES: 'codenest_services_v2',
-  COMPANY: 'codenest_company_v2',
-  SETTINGS: 'codenest_settings_v2',
-  PAYMENT_SETTINGS: 'codenest_payment_settings_v2',
+  INVOICES: 'marjuk_invoices_v1',
+  CUSTOMERS: 'marjuk_customers_v1',
+  SERVICES: 'marjuk_services_v1',
+  COMPANY: 'marjuk_company_v1',
+  SETTINGS: 'marjuk_settings_v1',
+  PAYMENT_SETTINGS: 'marjuk_payment_settings_v1',
 }
 
 function getItem<T>(key: string, fallback: T): T {

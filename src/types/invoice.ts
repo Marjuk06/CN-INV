@@ -10,11 +10,11 @@ export type InvoiceStatus =
   | 'Cancelled'
 
 export type InvoiceTemplateId =
-  | 'codenest-modern'
-  | 'codenest-classic'
-  | 'codenest-minimal'
-  | 'codenest-corporate'
-  | 'codenest-dark-accent'
+  | 'modern'
+  | 'classic'
+  | 'minimal'
+  | 'corporate'
+  | 'dark-accent'
 
 export interface Company {
   name: string

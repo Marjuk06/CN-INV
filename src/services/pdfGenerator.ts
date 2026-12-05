@@ -9,7 +9,7 @@ export interface PDFExportOptions {
 
 export async function generateInvoicePDF({
   elementId,
-  filename = 'Codenest-Invoice.pdf',
+  filename = 'Marjuk-Amin-Invoice.pdf',
   onProgress,
 }: PDFExportOptions): Promise<void> {
   const element = document.getElementById(elementId)
@@ -43,8 +43,7 @@ export async function generateInvoicePDF({
   imgElement.src = dataUrl
   await new Promise((resolve) => { imgElement.onload = resolve })
   
-  let imgWidth = pdfWidth
-  let imgHeight = (imgElement.height * pdfWidth) / imgElement.width
+  const imgHeight = (imgElement.height * pdfWidth) / imgElement.width
 
   const pdf = new jsPDF({
     orientation: 'portrait',
@@ -78,4 +77,59 @@ export async function generateInvoicePDF({
   pdf.save(finalFilename)
 
   onProgress?.(100)
+}
+
+/**
+ * Generate the A4 PDF as a base64 string (without downloading) for email attachment.
+ */
+export async function generateInvoicePDFBase64(elementId: string): Promise<string> {
+  const element = document.getElementById(elementId)
+  if (!element) {
+    throw new Error(`Invoice element #${elementId} not found`)
+  }
+
+  const dataUrl = await toPng(element, {
+    quality: 0.95,
+    pixelRatio: 2,
+    backgroundColor: '#ffffff',
+    style: {
+      width: '794px',
+      margin: '0',
+      boxShadow: 'none',
+      border: 'none',
+    },
+  })
+
+  const pdfWidth = 210
+  const pdfHeight = 297
+  const imgElement = new Image()
+  imgElement.src = dataUrl
+  await new Promise((resolve) => {
+    imgElement.onload = resolve
+  })
+
+  const imgHeight = (imgElement.height * pdfWidth) / imgElement.width
+  const pdf = new jsPDF({
+    orientation: 'portrait',
+    unit: 'mm',
+    format: 'a4',
+    compress: true,
+  })
+
+  if (imgHeight <= pdfHeight + 10) {
+    pdf.addImage(dataUrl, 'PNG', 0, 0, pdfWidth, Math.min(imgHeight, pdfHeight), undefined, 'FAST')
+  } else {
+    let position = 0
+    let remainingHeight = imgHeight
+    while (remainingHeight > 0) {
+      if (position < 0) pdf.addPage()
+      pdf.addImage(dataUrl, 'PNG', 0, position, pdfWidth, imgHeight, undefined, 'FAST')
+      position -= pdfHeight
+      remainingHeight -= pdfHeight
+    }
+  }
+
+  // Return pure base64 payload without data URI prefix
+  const dataUri = pdf.output('datauristring')
+  return dataUri.split(',')[1] || ''
 }

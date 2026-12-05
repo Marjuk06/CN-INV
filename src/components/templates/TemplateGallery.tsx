@@ -3,78 +3,60 @@ import { Invoice, InvoiceTemplateId } from '../../types/invoice'
 import { useInvoice } from '../../context/InvoiceContext'
 import { useToast } from '../../context/ToastContext'
 import { InvoicePreview } from '../invoice/InvoicePreview'
-import { Palette, Check, Sparkles } from 'lucide-react'
+import { Check, Sparkles } from 'lucide-react'
 
 export const TemplateGallery: React.FC = () => {
-  const { invoices, settings, updateSettings } = useInvoice()
+  const { invoices, company, paymentSettings, settings, updateSettings } = useInvoice()
   const { success } = useToast()
 
   // Use an active or first invoice for demonstration
   const previewInvoice: Invoice = invoices[0] || {
     id: 'demo-preview',
     invoiceNumber: 'INV-2026-001',
-    date: '2026-02-01',
-    dueDate: '2026-02-08',
-    paymentTerms: 'Due within 7 days',
-    currency: 'BDT',
+    date: '2026-12-01',
+    dueDate: '2026-12-08',
+    paymentTerms: settings.defaultPaymentTerms,
+    currency: settings.defaultCurrency,
     status: 'Paid',
     templateId: settings.defaultTemplate,
-    companySnapshot: {
-      name: 'Codenest',
-      tagline: 'Software • Web • App Development',
-      address: 'Level 5, Suite 502, BDBL Bhaban, Karwan Bazar',
-      city: 'Dhaka 1215',
-      country: 'Bangladesh',
-      phone: '+880 1711-000000',
-      email: 'billing@codenest.dev',
-      website: 'https://codenest.dev',
-      binVat: '003892184-0102',
-    },
+    companySnapshot: { ...company },
     customerSnapshot: {
       id: 'cust-demo',
-      name: 'Tanvir Ahmed',
-      companyName: 'ABC Technologies Ltd.',
-      email: 'tanvir@abctech.com.bd',
-      phone: '+880 1819-123456',
-      address: 'Plot 14, Block C, Gulshan-1',
+      name: 'Client Name',
+      companyName: 'Client Studio Ltd.',
+      email: 'client@example.com',
+      phone: '',
+      address: 'Dhaka',
       city: 'Dhaka',
       country: 'Bangladesh',
       createdAt: '2026-01-01',
     },
-    paymentSnapshot: {
-      bankName: 'The City Bank PLC',
-      accountName: 'Codenest Technologies Ltd.',
-      accountNumber: '1502938475001',
-      branch: 'Dhanmondi Branch, Dhaka',
-      routingNumber: '225261389',
-      bkashNumber: '+880 1711-000000',
-      nagadNumber: '+880 1711-000000',
-    },
+    paymentSnapshot: { ...paymentSettings },
     items: [
       {
         id: '1',
-        description: 'Website Development (Corporate Portal)',
+        description: 'Full-Stack Web Application Development',
         quantity: 1,
-        unitPrice: 80000,
+        unitPrice: 50000,
         discountType: 'fixed',
         discountValue: 0,
-        taxPercentage: 5,
-        amount: 80000,
+        taxPercentage: 0,
+        amount: 50000,
       },
     ],
-    subtotal: 80000,
+    subtotal: 50000,
     discountTotal: 0,
-    taxTotal: 4000,
-    taxLabel: 'VAT (5%)',
-    grandTotal: 84000,
-    amountInWords: 'Eighty-Four Thousand Taka Only',
+    taxTotal: 0,
+    taxLabel: 'VAT (0%)',
+    grandTotal: 50000,
+    amountInWords: 'Fifty Thousand Taka Only',
     payments: [],
-    paidAmount: 84000,
+    paidAmount: 50000,
     remainingBalance: 0,
-    notes: 'Thank you for choosing Codenest.',
-    terms: 'Standard terms apply.',
-    authorizedBy: 'Syed Marjuk',
-    designation: 'Managing Director & Lead Architect',
+    notes: settings.defaultNotes,
+    terms: settings.defaultTerms,
+    authorizedBy: 'Marjuk Amin',
+    designation: 'Software Developer',
     createdAt: '2026-01-01',
     updatedAt: '2026-01-01',
   }
@@ -83,33 +65,33 @@ export const TemplateGallery: React.FC = () => {
 
   const templateOptions: { id: InvoiceTemplateId; name: string; desc: string; tag: string }[] = [
     {
-      id: 'codenest-modern',
-      name: 'Codenest Modern',
-      desc: 'Clean corporate tech design with balanced hierarchy, refined typography and slate accents.',
+      id: 'modern',
+      name: 'Marjuk Modern',
+      desc: 'Clean signature layout with balanced hierarchy, refined typography, and Burgundy brand accents.',
       tag: 'Default Branded',
     },
     {
-      id: 'codenest-classic',
-      name: 'Codenest Classic',
-      desc: 'Traditional boxed layout with formal tabular borders, suitable for corporate & legal audits.',
+      id: 'classic',
+      name: 'Classic Executive',
+      desc: 'Traditional boxed layout with formal tabular borders, suitable for corporate & official billing.',
       tag: 'Formal Boxed',
     },
     {
-      id: 'codenest-minimal',
-      name: 'Codenest Minimal',
+      id: 'minimal',
+      name: 'Clean Minimal',
       desc: 'Swiss typographic style with generous whitespace, hairline borders, and subtle monospace numbers.',
       tag: 'Ultra-Clean',
     },
     {
-      id: 'codenest-corporate',
-      name: 'Codenest Corporate',
-      desc: 'Executive aesthetic featuring a full slate-900 header accent bar and structured billing breakdown.',
+      id: 'corporate',
+      name: 'Corporate Studio',
+      desc: 'Executive aesthetic featuring a bold Burgundy/dark header accent bar and structured breakdown.',
       tag: 'Executive',
     },
     {
-      id: 'codenest-dark-accent',
-      name: 'Codenest Dark Accent',
-      desc: 'High-contrast navy/slate header card with clean white line-item table body.',
+      id: 'dark-accent',
+      name: 'Burgundy Dark Accent',
+      desc: 'High-contrast deep Burgundy header card with crisp white line-item table body.',
       tag: 'High Contrast',
     },
   ]
@@ -147,7 +129,7 @@ export const TemplateGallery: React.FC = () => {
               onClick={() => setActiveTemplate(t.id)}
               className={`p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-3 ${
                 isSelected
-                  ? 'bg-sky-50/60 dark:bg-sky-950/40 border-sky-400 dark:border-sky-600 ring-2 ring-sky-500/20 shadow-sm'
+                  ? 'bg-brand-light/60 dark:bg-brand-light border-rose-400 dark:border-brand-primary ring-2 ring-brand-primary/20 shadow-sm'
                   : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
               }`}
             >
@@ -172,7 +154,7 @@ export const TemplateGallery: React.FC = () => {
               </div>
 
               <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                <span className="text-[10px] text-sky-600 dark:text-sky-400 font-medium">
+                <span className="text-[10px] text-brand-primary dark:text-rose-400 font-medium">
                   {isSelected ? 'Viewing' : 'Click to preview'}
                 </span>
                 {!isDefault && (
@@ -197,7 +179,7 @@ export const TemplateGallery: React.FC = () => {
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
         <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/40">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-sky-600" />
+            <Sparkles className="w-4 h-4 text-brand-primary" />
             <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
               Live A4 Preview: {templateOptions.find((t) => t.id === activeTemplate)?.name}
             </span>
@@ -206,7 +188,7 @@ export const TemplateGallery: React.FC = () => {
           <button
             type="button"
             onClick={() => handleSetDefault(activeTemplate)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-sky-600 hover:bg-sky-700 text-white text-xs font-medium rounded-lg transition-colors shadow-xs"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-brand-primary hover:bg-brand-hover text-white text-xs font-medium rounded-lg transition-colors shadow-xs"
           >
             <Check className="w-3.5 h-3.5" />
             <span>Use as Default Template</span>

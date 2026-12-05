@@ -7,7 +7,7 @@ interface TemplateProps {
   invoice: Invoice
 }
 
-export const CodenestCorporate: React.FC<TemplateProps> = ({ invoice }) => {
+export const CorporateTemplate: React.FC<TemplateProps> = ({ invoice }) => {
   const company = invoice.companySnapshot
   const customer = invoice.customerSnapshot
   const payment = invoice.paymentSnapshot
@@ -52,7 +52,7 @@ export const CodenestCorporate: React.FC<TemplateProps> = ({ invoice }) => {
             <div className="font-bold text-slate-900 text-sm print:text-xs">{company.name}</div>
             <p className="text-slate-600 mt-1 print:mt-0.5">{company.address}</p>
             <p className="text-slate-600">{company.city}, {company.country}</p>
-            <p className="text-slate-500 pt-1 print:pt-0.5">Tel: {company.phone}</p>
+            {company.phone && <p className="text-slate-500 pt-1 print:pt-0.5">Tel: {company.phone}</p>}
             <p className="text-slate-500">Email: {company.email}</p>
           </div>
 
@@ -182,7 +182,7 @@ export const CodenestCorporate: React.FC<TemplateProps> = ({ invoice }) => {
             <span className="font-bold text-[11px] uppercase tracking-wider text-slate-900 block mb-1 print:text-[9.5px] print:mb-0.5">
               Bank Remittance Instructions
             </span>
-            <p>Beneficiary Bank: <strong className="text-slate-800">{payment.bankName}</strong></p>
+            {payment.bankName && <p>Beneficiary Bank: <strong className="text-slate-800">{payment.bankName}</strong></p>}
             <p>Account Name: {payment.accountName}</p>
             <p>Account Number: <strong className="font-mono text-slate-900">{payment.accountNumber}</strong></p>
             <p>Branch &amp; Routing: {payment.branch} (Routing: {payment.routingNumber})</p>

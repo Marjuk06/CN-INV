@@ -18,7 +18,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 transition-colors duration-200 print:!bg-white print:!bg-none print:!text-black">
+    <div className="flex h-screen w-full overflow-hidden bg-[#fcfafa] dark:bg-[#0d0406] text-zinc-900 dark:text-[#fcf8f9] transition-colors duration-200 print:!bg-white print:!bg-none print:!text-black">
       {/* Sidebar */}
       <div className="print:hidden"><Sidebar
         currentTab={currentTab}

@@ -1,10 +1,10 @@
 import React, { useState } from 'react'
 import { Invoice, InvoiceTemplateId } from '../../types/invoice'
-import { CodenestModern } from '../templates/CodenestModern'
-import { CodenestClassic } from '../templates/CodenestClassic'
-import { CodenestMinimal } from '../templates/CodenestMinimal'
-import { CodenestCorporate } from '../templates/CodenestCorporate'
-import { CodenestDarkAccent } from '../templates/CodenestDarkAccent'
+import { ModernTemplate } from '../templates/ModernTemplate'
+import { ClassicTemplate } from '../templates/ClassicTemplate'
+import { MinimalTemplate } from '../templates/MinimalTemplate'
+import { CorporateTemplate } from '../templates/CorporateTemplate'
+import { DarkAccentTemplate } from '../templates/DarkAccentTemplate'
 import { ZoomIn, ZoomOut, RotateCcw, Palette } from 'lucide-react'
 
 interface InvoicePreviewProps {
@@ -21,31 +21,31 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
   const [zoom, setZoom] = useState<number>(100)
 
   const templateMap: Record<InvoiceTemplateId, React.ReactElement> = {
-    'codenest-modern': <CodenestModern invoice={invoice} />,
-    'codenest-classic': <CodenestClassic invoice={invoice} />,
-    'codenest-minimal': <CodenestMinimal invoice={invoice} />,
-    'codenest-corporate': <CodenestCorporate invoice={invoice} />,
-    'codenest-dark-accent': <CodenestDarkAccent invoice={invoice} />,
+    modern: <ModernTemplate invoice={invoice} />,
+    classic: <ClassicTemplate invoice={invoice} />,
+    minimal: <MinimalTemplate invoice={invoice} />,
+    corporate: <CorporateTemplate invoice={invoice} />,
+    'dark-accent': <DarkAccentTemplate invoice={invoice} />,
   }
 
   const templates: { id: InvoiceTemplateId; label: string }[] = [
-    { id: 'codenest-modern', label: 'Modern (Default)' },
-    { id: 'codenest-classic', label: 'Classic' },
-    { id: 'codenest-minimal', label: 'Minimal' },
-    { id: 'codenest-corporate', label: 'Corporate' },
-    { id: 'codenest-dark-accent', label: 'Dark Accent' },
+    { id: 'modern', label: 'Modern (Default)' },
+    { id: 'classic', label: 'Classic' },
+    { id: 'minimal', label: 'Minimal' },
+    { id: 'corporate', label: 'Corporate' },
+    { id: 'dark-accent', label: 'Dark Accent' },
   ]
 
-  const currentTemplate = templateMap[invoice.templateId] || templateMap['codenest-modern']
+  const currentTemplate = templateMap[invoice.templateId] || templateMap.modern
 
   return (
     <div className="flex flex-col h-full">
       {/* Controls Bar (Hidden during print) */}
-      <div className="no-print flex flex-wrap items-center justify-between gap-3 p-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 rounded-t-2xl">
+      <div className="no-print flex flex-wrap items-center justify-between gap-3 p-3 bg-white dark:bg-[#15060b] border-b border-zinc-200 dark:border-[#3b111a] rounded-t-2xl">
         {showTemplatePicker && onTemplateChange && (
           <div className="flex items-center gap-2">
-            <Palette className="w-4 h-4 text-slate-400" />
-            <span className="text-xs font-medium text-slate-600 dark:text-slate-300">Theme:</span>
+            <Palette className="w-4 h-4 text-zinc-400" />
+            <span className="text-xs font-medium text-zinc-600 dark:text-zinc-200">Theme:</span>
             <div className="flex gap-1 overflow-x-auto max-w-full">
               {templates.map((t) => (
                 <button
@@ -54,8 +54,8 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
                   onClick={() => onTemplateChange(t.id)}
                   className={`px-2.5 py-1 text-xs rounded-lg font-medium transition-all ${
                     invoice.templateId === t.id
-                      ? 'bg-sky-50 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 border border-sky-300 dark:border-sky-700 shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent'
+                      ? 'bg-brand-light dark:bg-rose-950/80 text-brand-hover dark:text-rose-300 border border-rose-300 dark:border-brand-hover shadow-xs'
+                      : 'text-zinc-600 dark:text-[#a69096] hover:bg-zinc-100 dark:hover:bg-[#220810] border border-transparent'
                   }`}
                 >
                   {t.label}
@@ -66,11 +66,11 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
         )}
 
         {/* Zoom Controls */}
-        <div className="flex items-center gap-1.5 ml-auto text-xs text-slate-500 dark:text-slate-400">
+        <div className="flex items-center gap-1.5 ml-auto text-xs text-zinc-500 dark:text-[#a69096]">
           <button
             type="button"
             onClick={() => setZoom((z) => Math.max(50, z - 10))}
-            className="p-1 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="p-1 rounded-md hover:bg-zinc-100 dark:hover:bg-[#220810] transition-colors"
             title="Zoom Out"
             aria-label="Zoom out preview"
           >
@@ -80,7 +80,7 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
           <button
             type="button"
             onClick={() => setZoom((z) => Math.min(150, z + 10))}
-            className="p-1 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="p-1 rounded-md hover:bg-zinc-100 dark:hover:bg-[#220810] transition-colors"
             title="Zoom In"
             aria-label="Zoom in preview"
           >
@@ -90,7 +90,7 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
             <button
               type="button"
               onClick={() => setZoom(100)}
-              className="p-1 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="p-1 rounded-md hover:bg-zinc-100 dark:hover:bg-[#220810] transition-colors"
               title="Reset Zoom"
               aria-label="Reset zoom"
             >
@@ -101,7 +101,7 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
       </div>
 
       {/* Invoice Canvas Container */}
-      <div className="flex-1 overflow-auto bg-slate-100/70 dark:bg-slate-950/70 p-4 sm:p-8 flex justify-center items-start print:p-0 print:!bg-transparent print:overflow-visible print:!border-none">
+      <div className="flex-1 overflow-auto bg-zinc-100/70 dark:bg-[#0d0406]/80 p-4 sm:p-8 flex justify-center items-start print:p-0 print:!bg-transparent print:overflow-visible print:!border-none">
         <div
           style={{
             transform: `scale(${zoom / 100})`,
@@ -113,7 +113,7 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
           {/* Print Root Target */}
           <div
             id="invoice-print-area"
-            className="print-page bg-white shadow-xl rounded-sm overflow-hidden border border-slate-200/80 print:!border-none print:!shadow-none print:!m-0 print:!p-0 print:!rounded-none"
+            className="print-page bg-white shadow-xl rounded-sm overflow-hidden border border-zinc-200/80 print:!border-none print:!shadow-none print:!m-0 print:!p-0 print:!rounded-none"
           >
             {currentTemplate}
           </div>

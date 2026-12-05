@@ -13,6 +13,7 @@ import { useToast } from '../../context/ToastContext'
 import { InvoiceItemRow } from './InvoiceItemRow'
 import { InvoicePreview } from './InvoicePreview'
 import { ShareModal } from './ShareModal'
+import { EmailInvoiceModal } from './EmailInvoiceModal'
 import { PaymentRecordModal } from './PaymentRecordModal'
 import { generateInvoicePDF } from '../../services/pdfGenerator'
 import { printInvoice } from '../../services/printService'
@@ -23,6 +24,7 @@ import {
   Download,
   Printer,
   Share2,
+  Mail,
   Plus,
   CreditCard,
   Building2,
@@ -57,6 +59,7 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
 
   // Modals state
   const [isShareOpen, setIsShareOpen] = useState(false)
+  const [isEmailOpen, setIsEmailOpen] = useState(false)
   const [isPaymentOpen, setIsPaymentOpen] = useState(false)
   const [isNewCustomerModalOpen, setIsNewCustomerModalOpen] = useState(false)
   const [isExportingPDF, setIsExportingPDF] = useState(false)
@@ -178,25 +181,25 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
   return (
     <div className="flex flex-col h-screen print:!h-auto print:!min-h-0 print:!block print:!p-0 print:!m-0">
       {/* Top action header */}
-      <div className="no-print bg-white/70 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200/60 dark:border-slate-800/60 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
+      <div className="no-print bg-white/70 dark:bg-[#15060b]/90 backdrop-blur-xl border-b border-zinc-200/80 dark:border-[#3b111a] px-4 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onBack}
-            className="p-1.5 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+            className="p-1.5 text-zinc-500 hover:text-zinc-800 dark:hover:text-[#fcf8f9] hover:bg-zinc-100 dark:hover:bg-[#220810] rounded-lg transition-colors"
             title="Back to Invoices"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-base font-bold text-slate-900 dark:text-white font-mono">
+              <h1 className="text-base font-bold text-zinc-950 dark:text-white font-mono">
                 {invoice.invoiceNumber}
               </h1>
               <select
                 value={invoice.status}
                 onChange={(e) => handleUpdate({ status: e.target.value as InvoiceStatus })}
-                className="text-xs font-medium py-0.5 px-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md text-slate-700 dark:text-slate-300"
+                className="text-xs font-medium py-0.5 px-2 bg-zinc-100 dark:bg-[#1a060c] border border-zinc-200 dark:border-[#4b1622] rounded-md text-zinc-700 dark:text-zinc-200"
               >
                 <option value="Draft">Draft</option>
                 <option value="Sent">Sent</option>
@@ -207,7 +210,7 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
                 <option value="Cancelled">Cancelled</option>
               </select>
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-zinc-400">
               Customer: {invoice.customerSnapshot.name || 'Unassigned'} •{' '}
               {formatCurrency(invoice.grandTotal, invoice.currency)}
             </p>
@@ -215,14 +218,14 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
         </div>
 
         {/* Mobile segmented toggle */}
-        <div className="flex lg:hidden bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg">
+        <div className="flex lg:hidden bg-zinc-100 dark:bg-[#1a060c] p-0.5 rounded-lg">
           <button
             type="button"
             onClick={() => setMobileTab('edit')}
             className={`flex items-center gap-1 px-3 py-1 text-xs font-medium rounded-md transition-all ${
               mobileTab === 'edit'
-                ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
-                : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-white dark:bg-[#2a0b13] text-zinc-950 dark:text-white shadow-xs'
+                : 'text-zinc-500 hover:text-zinc-950 dark:hover:text-white'
             }`}
           >
             <Edit3 className="w-3.5 h-3.5" />
@@ -233,8 +236,8 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
             onClick={() => setMobileTab('preview')}
             className={`flex items-center gap-1 px-3 py-1 text-xs font-medium rounded-md transition-all ${
               mobileTab === 'preview'
-                ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
-                : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-white dark:bg-[#2a0b13] text-zinc-950 dark:text-white shadow-xs'
+                : 'text-zinc-500 hover:text-zinc-950 dark:hover:text-white'
             }`}
           >
             <Eye className="w-3.5 h-3.5" />
@@ -247,7 +250,7 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
           <button
             type="button"
             onClick={() => setIsPaymentOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium rounded-lg transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-100 dark:bg-[#1a060c] hover:bg-zinc-200 dark:hover:bg-[#2a0b13] text-zinc-700 dark:text-[#fcf8f9] text-xs font-medium rounded-lg transition-colors"
             title="Record payment"
           >
             <CreditCard className="w-3.5 h-3.5 text-emerald-600" />
@@ -257,7 +260,7 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
           <button
             type="button"
             onClick={handlePrint}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium rounded-lg transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-100 dark:bg-[#1a060c] hover:bg-zinc-200 dark:hover:bg-[#2a0b13] text-zinc-700 dark:text-[#fcf8f9] text-xs font-medium rounded-lg transition-colors"
             title="Print invoice"
           >
             <Printer className="w-3.5 h-3.5" />
@@ -266,11 +269,21 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
 
           <button
             type="button"
+            onClick={() => setIsEmailOpen(true)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition-colors shadow-xs"
+            title="Preview & Send Email to Customer"
+          >
+            <Mail className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Send Email</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setIsShareOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium rounded-lg transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-100 dark:bg-[#1a060c] hover:bg-zinc-200 dark:hover:bg-[#2a0b13] text-zinc-700 dark:text-[#fcf8f9] text-xs font-medium rounded-lg transition-colors"
             title="Share invoice"
           >
-            <Share2 className="w-3.5 h-3.5 text-sky-600" />
+            <Share2 className="w-3.5 h-3.5 text-brand-primary" />
             <span className="hidden sm:inline">Share</span>
           </button>
 
@@ -278,7 +291,7 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
             type="button"
             disabled={isExportingPDF}
             onClick={handleDownloadPDF}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-sky-500 hover:bg-sky-600 text-white text-xs font-medium rounded-lg transition-colors shadow-sm shadow-sky-500/20"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-brand-primary hover:bg-brand-primary text-white text-xs font-medium rounded-lg transition-colors shadow-sm shadow-brand-glow"
             title="Download PDF"
           >
             <Download className="w-3.5 h-3.5" />
@@ -288,7 +301,7 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
           <button
             type="button"
             onClick={handleSave}
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-900 text-xs font-medium rounded-lg transition-colors shadow-sm shadow-slate-900/10 ml-2"
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-zinc-900 dark:bg-white hover:bg-zinc-800 dark:hover:bg-zinc-100 text-white dark:text-zinc-950 text-xs font-medium rounded-lg transition-colors shadow-sm shadow-black/10 ml-2"
             title="Save Invoice"
           >
             <Save className="w-3.5 h-3.5" />
@@ -306,57 +319,57 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
           }`}
         >
           {/* Section 1: Basic Information */}
-          <div className="bg-white/70 dark:bg-slate-900/60 backdrop-blur-lg p-5 rounded-2xl border border-slate-200/60 dark:border-slate-800/60 space-y-4 shadow-lg shadow-slate-900/5">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-              <FileText className="w-4 h-4 text-sky-600" />
+          <div className="bg-white/70 dark:bg-[#15060b]/85 backdrop-blur-lg p-5 rounded-2xl border border-zinc-200/80 dark:border-[#3b111a] space-y-4 shadow-lg shadow-black/5">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-2">
+              <FileText className="w-4 h-4 text-brand-primary" />
               Invoice Information
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-200 mb-1">
                   Invoice Number
                 </label>
                 <input
                   type="text"
                   value={invoice.invoiceNumber}
                   onChange={(e) => handleUpdate({ invoiceNumber: e.target.value })}
-                  className="w-full px-3 py-1.5 text-xs font-mono font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-3 py-1.5 text-xs font-mono font-bold bg-zinc-50 dark:bg-[#1a060c] border border-zinc-200 dark:border-[#4b1622] rounded-lg text-zinc-950 dark:text-white focus:ring-2 focus:ring-brand-primary"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-200 mb-1">
                   Invoice Date
                 </label>
                 <input
                   type="date"
                   value={invoice.date}
                   onChange={(e) => handleUpdate({ date: e.target.value })}
-                  className="w-full px-3 py-1.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-3 py-1.5 text-xs bg-zinc-50 dark:bg-[#1a060c] border border-zinc-200 dark:border-[#4b1622] rounded-lg text-zinc-950 dark:text-white focus:ring-2 focus:ring-brand-primary"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-200 mb-1">
                   Due Date
                 </label>
                 <input
                   type="date"
                   value={invoice.dueDate}
                   onChange={(e) => handleUpdate({ dueDate: e.target.value })}
-                  className="w-full px-3 py-1.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-3 py-1.5 text-xs bg-zinc-50 dark:bg-[#1a060c] border border-zinc-200 dark:border-[#4b1622] rounded-lg text-zinc-950 dark:text-white focus:ring-2 focus:ring-brand-primary"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-200 mb-1">
                   Currency
                 </label>
                 <select
                   value={invoice.currency}
                   onChange={(e) => handleUpdate({ currency: e.target.value as CurrencyCode })}
-                  className="w-full px-3 py-1.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:ring-2 focus:ring-sky-500 font-semibold"
+                  className="w-full px-3 py-1.5 text-xs bg-zinc-50 dark:bg-[#1a060c] border border-zinc-200 dark:border-[#4b1622] rounded-lg text-zinc-950 dark:text-white focus:ring-2 focus:ring-brand-primary font-semibold"
                 >
                   <option value="BDT">BDT (৳) — Bangladeshi Taka</option>
                   <option value="USD">USD ($) — US Dollar</option>
@@ -366,7 +379,7 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-200 mb-1">
                   Payment Terms
                 </label>
                 <input
@@ -374,23 +387,23 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
                   placeholder="e.g. Due within 7 days from invoice date"
                   value={invoice.paymentTerms}
                   onChange={(e) => handleUpdate({ paymentTerms: e.target.value })}
-                  className="w-full px-3 py-1.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-3 py-1.5 text-xs bg-zinc-50 dark:bg-[#1a060c] border border-zinc-200 dark:border-[#4b1622] rounded-lg text-zinc-950 dark:text-white focus:ring-2 focus:ring-brand-primary"
                 />
               </div>
             </div>
           </div>
 
           {/* Section 2: Customer Selection */}
-          <div className="bg-white/70 dark:bg-slate-900/60 backdrop-blur-lg p-5 rounded-2xl border border-slate-200/60 dark:border-slate-800/60 space-y-4 shadow-lg shadow-slate-900/5">
+          <div className="bg-white/70 dark:bg-[#15060b]/85 backdrop-blur-lg p-5 rounded-2xl border border-zinc-200/80 dark:border-[#3b111a] space-y-4 shadow-lg shadow-black/5">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-sky-600" />
+              <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-brand-primary" />
                 Customer / Client Information
               </h3>
               <button
                 type="button"
                 onClick={() => setIsNewCustomerModalOpen(true)}
-                className="inline-flex items-center gap-1 text-xs text-sky-600 hover:text-sky-700 font-medium"
+                className="inline-flex items-center gap-1 text-xs text-brand-primary hover:text-brand-hover font-medium"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 <span>+ New Client</span>
@@ -399,13 +412,13 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
 
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-200 mb-1">
                   Select Existing Client
                 </label>
                 <select
                   value={invoice.customerSnapshot.id || ''}
                   onChange={(e) => handleCustomerSelect(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-3 py-2 text-xs bg-zinc-50 dark:bg-[#1a060c] border border-zinc-200 dark:border-[#4b1622] rounded-lg text-zinc-950 dark:text-white focus:ring-2 focus:ring-brand-primary"
                 >
                   <option value="">Choose a customer...</option>
                   {customers.map((c) => (
@@ -416,9 +429,9 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
                 </select>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-zinc-100 dark:border-[#3b111a] text-xs">
                 <div>
-                  <label className="block text-[11px] text-slate-400 mb-0.5">Contact Name</label>
+                  <label className="block text-[11px] text-zinc-400 mb-0.5">Contact Name</label>
                   <input
                     type="text"
                     value={invoice.customerSnapshot.name}
@@ -427,11 +440,11 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
                         customerSnapshot: { ...invoice.customerSnapshot, name: e.target.value },
                       })
                     }
-                    className="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white"
+                    className="w-full px-2.5 py-1.5 bg-zinc-50 dark:bg-[#1a060c] border border-zinc-200 dark:border-[#4b1622] rounded-lg text-zinc-950 dark:text-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-slate-400 mb-0.5">Company Name</label>
+                  <label className="block text-[11px] text-zinc-400 mb-0.5">Company Name</label>
                   <input
                     type="text"
                     value={invoice.customerSnapshot.companyName || ''}
@@ -440,11 +453,11 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
                         customerSnapshot: { ...invoice.customerSnapshot, companyName: e.target.value },
                       })
                     }
-                    className="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white"
+                    className="w-full px-2.5 py-1.5 bg-zinc-50 dark:bg-[#1a060c] border border-zinc-200 dark:border-[#4b1622] rounded-lg text-zinc-950 dark:text-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-slate-400 mb-0.5">Email</label>
+                  <label className="block text-[11px] text-zinc-400 mb-0.5">Email</label>
                   <input
                     type="email"
                     value={invoice.customerSnapshot.email}
@@ -453,11 +466,11 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
                         customerSnapshot: { ...invoice.customerSnapshot, email: e.target.value },
                       })
                     }
-                    className="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white"
+                    className="w-full px-2.5 py-1.5 bg-zinc-50 dark:bg-[#1a060c] border border-zinc-200 dark:border-[#4b1622] rounded-lg text-zinc-950 dark:text-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-slate-400 mb-0.5">Phone</label>
+                  <label className="block text-[11px] text-zinc-400 mb-0.5">Phone</label>
                   <input
                     type="text"
                     value={invoice.customerSnapshot.phone}
@@ -466,11 +479,11 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
                         customerSnapshot: { ...invoice.customerSnapshot, phone: e.target.value },
                       })
                     }
-                    className="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white"
+                    className="w-full px-2.5 py-1.5 bg-zinc-50 dark:bg-[#1a060c] border border-zinc-200 dark:border-[#4b1622] rounded-lg text-zinc-950 dark:text-white"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-[11px] text-slate-400 mb-0.5">Billing Address</label>
+                  <label className="block text-[11px] text-zinc-400 mb-0.5">Billing Address</label>
                   <input
                     type="text"
                     value={invoice.customerSnapshot.address}
@@ -479,7 +492,7 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
                         customerSnapshot: { ...invoice.customerSnapshot, address: e.target.value },
                       })
                     }
-                    className="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white"
+                    className="w-full px-2.5 py-1.5 bg-zinc-50 dark:bg-[#1a060c] border border-zinc-200 dark:border-[#4b1622] rounded-lg text-zinc-950 dark:text-white"
                   />
                 </div>
               </div>
@@ -487,16 +500,16 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
           </div>
 
           {/* Section 3: Line Items */}
-          <div className="bg-white/70 dark:bg-slate-900/60 backdrop-blur-lg p-5 rounded-2xl border border-slate-200/60 dark:border-slate-800/60 space-y-4 shadow-lg shadow-slate-900/5">
+          <div className="bg-white/70 dark:bg-[#15060b]/85 backdrop-blur-lg p-5 rounded-2xl border border-zinc-200/80 dark:border-[#3b111a] space-y-4 shadow-lg shadow-black/5">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                <DollarSign className="w-4 h-4 text-sky-600" />
+              <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-2">
+                <DollarSign className="w-4 h-4 text-brand-primary" />
                 Invoice Line Items ({invoice.items.length})
               </h3>
               <button
                 type="button"
                 onClick={handleAddItem}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-sky-50 dark:bg-sky-950/80 hover:bg-sky-100 text-sky-600 dark:text-sky-400 text-xs font-semibold rounded-lg transition-colors border border-sky-200 dark:border-sky-800"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-brand-light dark:bg-rose-950/80 hover:bg-rose-100 text-brand-primary dark:text-rose-400 text-xs font-semibold rounded-lg transition-colors border border-brand-primary/25 dark:border-rose-800"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Item</span>
@@ -518,10 +531,10 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
             </div>
 
             {/* Calculations Summary Box */}
-            <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2 text-xs">
-              <div className="flex justify-between text-slate-500">
+            <div className="pt-4 border-t border-zinc-100 dark:border-[#3b111a] space-y-2 text-xs">
+              <div className="flex justify-between text-zinc-500">
                 <span>Subtotal</span>
-                <span className="font-mono font-medium text-slate-800 dark:text-slate-200">
+                <span className="font-mono font-medium text-zinc-800 dark:text-[#fcf8f9]">
                   {formatCurrency(invoice.subtotal, invoice.currency)}
                 </span>
               </div>
@@ -529,97 +542,97 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
                 <span>Discount Total</span>
                 <span className="font-mono">-{formatCurrency(invoice.discountTotal, invoice.currency)}</span>
               </div>
-              <div className="flex justify-between items-center text-slate-500">
+              <div className="flex justify-between items-center text-zinc-500">
                 <div className="flex items-center gap-2">
                   <span>Tax Label:</span>
                   <input
                     type="text"
                     value={invoice.taxLabel}
                     onChange={(e) => handleUpdate({ taxLabel: e.target.value })}
-                    className="w-24 px-1.5 py-0.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-slate-700 dark:text-slate-300"
+                    className="w-24 px-1.5 py-0.5 text-xs bg-zinc-50 dark:bg-[#1a060c] border border-zinc-200 dark:border-[#4b1622] rounded text-zinc-700 dark:text-zinc-200"
                   />
                 </div>
-                <span className="font-mono font-medium text-slate-800 dark:text-slate-200">
+                <span className="font-mono font-medium text-zinc-800 dark:text-[#fcf8f9]">
                   {formatCurrency(invoice.taxTotal, invoice.currency)}
                 </span>
               </div>
-              <div className="flex justify-between items-center pt-2 border-t border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-900 dark:text-white">
+              <div className="flex justify-between items-center pt-2 border-t border-zinc-200 dark:border-[#4b1622] text-sm font-bold text-zinc-950 dark:text-white">
                 <span>Grand Total</span>
-                <span className="font-mono text-sky-600 dark:text-sky-400 text-base">
+                <span className="font-mono text-brand-primary dark:text-rose-400 text-base">
                   {formatCurrency(invoice.grandTotal, invoice.currency)}
                 </span>
               </div>
             </div>
 
             {/* Live Amount in words */}
-            <div className="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-800 text-xs">
-              <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
+            <div className="p-3 bg-zinc-50 dark:bg-[#1a060c] rounded-xl border border-zinc-100 dark:border-[#3b111a] text-xs">
+              <span className="text-[10px] uppercase font-bold text-zinc-400 block mb-1">
                 Amount in Words (Auto-generated)
               </span>
-              <p className="italic text-slate-700 dark:text-slate-300 font-medium">
+              <p className="italic text-zinc-700 dark:text-zinc-200 font-medium">
                 "{invoice.amountInWords}"
               </p>
             </div>
           </div>
 
           {/* Section 4: Notes, Terms & Signatory */}
-          <div className="bg-white/70 dark:bg-slate-900/60 backdrop-blur-lg p-5 rounded-2xl border border-slate-200/60 dark:border-slate-800/60 space-y-4 shadow-lg shadow-slate-900/5">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+          <div className="bg-white/70 dark:bg-[#15060b]/85 backdrop-blur-lg p-5 rounded-2xl border border-zinc-200/80 dark:border-[#3b111a] space-y-4 shadow-lg shadow-black/5">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
               Notes &amp; Signatory
             </h3>
 
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-200 mb-1">
                   Customer Notes
                 </label>
                 <textarea
                   rows={2}
                   value={invoice.notes}
                   onChange={(e) => handleUpdate({ notes: e.target.value })}
-                  className="w-full px-3 py-1.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-3 py-1.5 text-xs bg-zinc-50 dark:bg-[#1a060c] border border-zinc-200 dark:border-[#4b1622] rounded-lg text-zinc-950 dark:text-white focus:ring-2 focus:ring-brand-primary"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-200 mb-1">
                   Terms &amp; Conditions
                 </label>
                 <textarea
                   rows={3}
                   value={invoice.terms}
                   onChange={(e) => handleUpdate({ terms: e.target.value })}
-                  className="w-full px-3 py-1.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-3 py-1.5 text-xs bg-zinc-50 dark:bg-[#1a060c] border border-zinc-200 dark:border-[#4b1622] rounded-lg text-zinc-950 dark:text-white focus:ring-2 focus:ring-brand-primary"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-200 mb-1">
                     Authorized Signatory Name
                   </label>
                   <input
                     type="text"
                     value={invoice.authorizedBy}
                     onChange={(e) => handleUpdate({ authorizedBy: e.target.value })}
-                    className="w-full px-3 py-1.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white"
+                    className="w-full px-3 py-1.5 text-xs bg-zinc-50 dark:bg-[#1a060c] border border-zinc-200 dark:border-[#4b1622] rounded-lg text-zinc-950 dark:text-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-200 mb-1">
                     Designation
                   </label>
                   <input
                     type="text"
                     value={invoice.designation}
                     onChange={(e) => handleUpdate({ designation: e.target.value })}
-                    className="w-full px-3 py-1.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white"
+                    className="w-full px-3 py-1.5 text-xs bg-zinc-50 dark:bg-[#1a060c] border border-zinc-200 dark:border-[#4b1622] rounded-lg text-zinc-950 dark:text-white"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-200 mb-1">
                   Signature Image (Optional)
                 </label>
                 <div className="flex items-center gap-3">
@@ -627,10 +640,10 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
                     <img
                       src={invoice.signatureUrl}
                       alt="Signature"
-                      className="h-10 border border-slate-200 dark:border-slate-700 rounded p-1 bg-white"
+                      className="h-10 border border-zinc-200 dark:border-[#4b1622] rounded p-1 bg-white"
                     />
                   )}
-                  <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg transition-colors">
+                  <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-zinc-100 dark:bg-[#1a060c] hover:bg-zinc-200 dark:hover:bg-[#2a0b13] text-zinc-700 dark:text-zinc-200 rounded-lg transition-colors">
                     <Upload className="w-3.5 h-3.5" />
                     <span>{invoice.signatureUrl ? 'Change' : 'Upload'} Signature</span>
                     <input
@@ -657,7 +670,7 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
 
         {/* Right Side: Sticky Live Preview */}
         <div
-          className={`w-full lg:w-[48%] xl:w-[50%] h-full flex flex-col border-l border-slate-200 dark:border-slate-800 print:w-full print:!border-none print:!bg-transparent print:flex print:static print:h-auto print:overflow-visible ${
+          className={`w-full lg:w-[48%] xl:w-[50%] h-full flex flex-col border-l border-zinc-200 dark:border-[#3b111a] print:w-full print:!border-none print:!bg-transparent print:flex print:static print:h-auto print:overflow-visible ${
             mobileTab === 'edit' ? 'hidden lg:flex' : 'flex'
           }`}
         >
@@ -675,6 +688,17 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
         onClose={() => setIsShareOpen(false)}
         invoice={invoice}
         onDownloadPDF={handleDownloadPDF}
+        onOpenEmailModal={() => {
+          setIsShareOpen(false)
+          setIsEmailOpen(true)
+        }}
+      />
+
+      {/* Email Preview & Send Modal */}
+      <EmailInvoiceModal
+        isOpen={isEmailOpen}
+        onClose={() => setIsEmailOpen(false)}
+        invoice={invoice}
       />
 
       {/* Payment Record Modal */}
@@ -688,76 +712,76 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ invoice, onBack })
 
       {/* Quick Add Customer Modal */}
       {isNewCustomerModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 max-w-md w-full border border-slate-200 dark:border-slate-800 shadow-2xl">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="bg-white dark:bg-[#15060b] rounded-2xl p-6 max-w-md w-full border border-zinc-200 dark:border-[#3b111a] shadow-2xl">
+            <h3 className="text-base font-bold text-zinc-950 dark:text-white mb-4">
               Add New Customer
             </h3>
             <form onSubmit={handleQuickAddCustomer} className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-700 dark:text-slate-300 mb-1">Customer Name *</label>
+                <label className="block text-zinc-700 dark:text-zinc-200 mb-1">Customer Name *</label>
                 <input
                   type="text"
                   required
                   value={quickCustName}
                   onChange={(e) => setQuickCustName(e.target.value)}
                   placeholder="e.g. Tanvir Ahmed"
-                  className="w-full px-3 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white"
+                  className="w-full px-3 py-1.5 bg-zinc-50 dark:bg-[#1a060c] border border-zinc-200 dark:border-[#4b1622] rounded-lg text-zinc-950 dark:text-white"
                 />
               </div>
               <div>
-                <label className="block text-slate-700 dark:text-slate-300 mb-1">Company Name</label>
+                <label className="block text-zinc-700 dark:text-zinc-200 mb-1">Company Name</label>
                 <input
                   type="text"
                   value={quickCustCompany}
                   onChange={(e) => setQuickCustCompany(e.target.value)}
                   placeholder="e.g. ABC Technologies Ltd."
-                  className="w-full px-3 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white"
+                  className="w-full px-3 py-1.5 bg-zinc-50 dark:bg-[#1a060c] border border-zinc-200 dark:border-[#4b1622] rounded-lg text-zinc-950 dark:text-white"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-700 dark:text-slate-300 mb-1">Email</label>
+                  <label className="block text-zinc-700 dark:text-zinc-200 mb-1">Email</label>
                   <input
                     type="email"
                     value={quickCustEmail}
                     onChange={(e) => setQuickCustEmail(e.target.value)}
                     placeholder="tanvir@abctech.com"
-                    className="w-full px-3 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white"
+                    className="w-full px-3 py-1.5 bg-zinc-50 dark:bg-[#1a060c] border border-zinc-200 dark:border-[#4b1622] rounded-lg text-zinc-950 dark:text-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-700 dark:text-slate-300 mb-1">Phone</label>
+                  <label className="block text-zinc-700 dark:text-zinc-200 mb-1">Phone</label>
                   <input
                     type="text"
                     value={quickCustPhone}
                     onChange={(e) => setQuickCustPhone(e.target.value)}
                     placeholder="+880 1819-000000"
-                    className="w-full px-3 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white"
+                    className="w-full px-3 py-1.5 bg-zinc-50 dark:bg-[#1a060c] border border-zinc-200 dark:border-[#4b1622] rounded-lg text-zinc-950 dark:text-white"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-slate-700 dark:text-slate-300 mb-1">Address</label>
+                <label className="block text-zinc-700 dark:text-zinc-200 mb-1">Address</label>
                 <input
                   type="text"
                   value={quickCustAddress}
                   onChange={(e) => setQuickCustAddress(e.target.value)}
                   placeholder="e.g. Gulshan-1, Dhaka"
-                  className="w-full px-3 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white"
+                  className="w-full px-3 py-1.5 bg-zinc-50 dark:bg-[#1a060c] border border-zinc-200 dark:border-[#4b1622] rounded-lg text-zinc-950 dark:text-white"
                 />
               </div>
               <div className="flex justify-end gap-2 pt-3">
                 <button
                   type="button"
                   onClick={() => setIsNewCustomerModalOpen(false)}
-                  className="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="px-3 py-1.5 rounded-lg text-zinc-600 dark:text-[#a69096] hover:bg-zinc-100 dark:hover:bg-[#220810]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 bg-sky-600 hover:bg-sky-700 text-white font-medium rounded-lg shadow-sm"
+                  className="px-4 py-1.5 bg-brand-primary hover:bg-brand-hover text-white font-medium rounded-lg shadow-sm"
                 >
                   Save &amp; Select
                 </button>

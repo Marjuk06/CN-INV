@@ -1,5 +1,5 @@
 /**
- * Print & Export Service for Codenest Invoices
+ * Print & Export Service for Marjuk Amin Invoices
  * Handles native browser print dialog, document titles, and PDF downloads cleanly.
  */
 

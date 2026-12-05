@@ -24,27 +24,27 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({ invoices }) => {
   const overduePct = total > 0 ? Math.round((overdue / total) * 100) : 0
 
   return (
-    <div className="p-6 bg-white/70 dark:bg-slate-900/60 backdrop-blur-lg rounded-2xl border border-slate-200/60 dark:border-slate-800/60 space-y-5 shadow-lg shadow-slate-900/5">
+    <div className="p-6 bg-white/70 dark:bg-[#15060b]/85 backdrop-blur-lg rounded-2xl border border-zinc-200/80 dark:border-[#3b111a] space-y-5 shadow-lg shadow-black/5">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="p-2 rounded-xl bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400">
+          <div className="p-2 rounded-xl bg-brand-light dark:bg-rose-950/50 text-brand-primary dark:text-rose-400">
             <PieChart className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">Revenue Settlement Health</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Proportional breakdown of invoiced capital</p>
+            <h3 className="text-sm font-bold text-zinc-950 dark:text-white">Revenue Settlement Health</h3>
+            <p className="text-xs text-zinc-500 dark:text-[#a69096]">Proportional breakdown of invoiced capital</p>
           </div>
         </div>
 
         <div className="text-right">
-          <span className="text-xs font-mono font-bold text-slate-900 dark:text-white">
+          <span className="text-xs font-mono font-bold text-zinc-950 dark:text-white">
             {paidPct}% Collected
           </span>
         </div>
       </div>
 
       {/* Multi-segment progress bar */}
-      <div className="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden flex gap-0.5">
+      <div className="w-full h-3 bg-zinc-100 dark:bg-[#1a060c] rounded-full overflow-hidden flex gap-0.5">
         <div
           style={{ width: `${paidPct}%` }}
           className="bg-emerald-500 transition-all duration-500 rounded-l-full"
@@ -72,7 +72,7 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({ invoices }) => {
             </span>
             <span>{paidPct}%</span>
           </div>
-          <div className="text-sm font-mono font-bold text-slate-900 dark:text-white">
+          <div className="text-sm font-mono font-bold text-zinc-950 dark:text-white">
             {formatCurrency(paid, 'BDT')}
           </div>
         </div>
@@ -85,7 +85,7 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({ invoices }) => {
             </span>
             <span>{pendingPct}%</span>
           </div>
-          <div className="text-sm font-mono font-bold text-slate-900 dark:text-white">
+          <div className="text-sm font-mono font-bold text-zinc-950 dark:text-white">
             {formatCurrency(pending, 'BDT')}
           </div>
         </div>
@@ -98,7 +98,7 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({ invoices }) => {
             </span>
             <span>{overduePct}%</span>
           </div>
-          <div className="text-sm font-mono font-bold text-slate-900 dark:text-white">
+          <div className="text-sm font-mono font-bold text-zinc-950 dark:text-white">
             {formatCurrency(overdue, 'BDT')}
           </div>
         </div>

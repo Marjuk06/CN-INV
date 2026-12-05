@@ -7,7 +7,7 @@ interface TemplateProps {
   invoice: Invoice
 }
 
-export const CodenestMinimal: React.FC<TemplateProps> = ({ invoice }) => {
+export const MinimalTemplate: React.FC<TemplateProps> = ({ invoice }) => {
   const company = invoice.companySnapshot
   const customer = invoice.customerSnapshot
   const payment = invoice.paymentSnapshot
@@ -32,7 +32,7 @@ export const CodenestMinimal: React.FC<TemplateProps> = ({ invoice }) => {
             <div className="text-[11px] text-slate-500 space-y-0.5 print:text-[10px]">
               <p className="text-slate-700 font-medium">{company.tagline}</p>
               <p>{company.address}, {company.city}</p>
-              <p>{company.email} • {company.phone}</p>
+              <p>{[company.email, company.phone].filter(Boolean).join(' • ')}</p>
             </div>
           </div>
 
@@ -153,7 +153,7 @@ export const CodenestMinimal: React.FC<TemplateProps> = ({ invoice }) => {
         <div className="mt-8 pt-4 border-t border-slate-100 grid grid-cols-2 gap-4 text-[11px] text-slate-500 print:mt-2.5 print:pt-2 print:gap-3 print:break-inside-avoid print:text-[10px]">
           <div>
             <span className="uppercase text-[10px] font-semibold text-slate-700 block mb-1 print:text-[9px] print:mb-0.5">Pay To:</span>
-            <p className="text-slate-800 font-medium">{payment.bankName}</p>
+            {payment.bankName && <p className="text-slate-800 font-medium">{payment.bankName}</p>}
             <p>A/C: <span className="font-mono text-slate-900">{payment.accountNumber}</span></p>
             <p>Routing: {payment.routingNumber} • Branch: {payment.branch}</p>
             {payment.bkashNumber && <p className="pt-0.5 print:pt-0">bKash: {payment.bkashNumber}</p>}

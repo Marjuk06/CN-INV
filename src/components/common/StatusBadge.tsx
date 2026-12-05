@@ -10,16 +10,16 @@ interface StatusBadgeProps {
 export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, className = '', size = 'md' }) => {
   const styles: Record<InvoiceStatus, { bg: string; text: string; dot: string; border: string }> = {
     Draft: {
-      bg: 'bg-slate-100 dark:bg-slate-800',
-      text: 'text-slate-600 dark:text-slate-300',
-      dot: 'bg-slate-400',
-      border: 'border-slate-200 dark:border-slate-700',
+      bg: 'bg-zinc-100 dark:bg-[#1a060c]',
+      text: 'text-zinc-600 dark:text-zinc-200',
+      dot: 'bg-zinc-400',
+      border: 'border-zinc-200 dark:border-[#4b1622]',
     },
     Sent: {
-      bg: 'bg-sky-50 dark:bg-sky-950/60',
-      text: 'text-sky-700 dark:text-sky-300',
-      dot: 'bg-sky-500',
-      border: 'border-sky-200 dark:border-sky-800',
+      bg: 'bg-brand-light dark:bg-brand-light',
+      text: 'text-brand-hover dark:text-rose-300',
+      dot: 'bg-brand-primary',
+      border: 'border-brand-primary/25 dark:border-rose-800',
     },
     Pending: {
       bg: 'bg-amber-50 dark:bg-amber-950/60',

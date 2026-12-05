@@ -7,7 +7,7 @@ interface TemplateProps {
   invoice: Invoice
 }
 
-export const CodenestModern: React.FC<TemplateProps> = ({ invoice }) => {
+export const ModernTemplate: React.FC<TemplateProps> = ({ invoice }) => {
   const company = invoice.companySnapshot
   const customer = invoice.customerSnapshot
   const payment = invoice.paymentSnapshot
@@ -36,9 +36,11 @@ export const CodenestModern: React.FC<TemplateProps> = ({ invoice }) => {
               <p className="pt-1 print:pt-0">
                 <span className="font-medium text-slate-600">Email:</span> {company.email}
               </p>
-              <p>
-                <span className="font-medium text-slate-600">Phone:</span> {company.phone}
-              </p>
+              {company.phone && (
+                <p>
+                  <span className="font-medium text-slate-600">Phone:</span> {company.phone}
+                </p>
+              )}
               {company.website && (
                 <p>
                   <span className="font-medium text-slate-600">Web:</span> {company.website}
@@ -219,33 +221,39 @@ export const CodenestModern: React.FC<TemplateProps> = ({ invoice }) => {
         </div>
 
         {/* Payment Methods Section */}
-        <div className="mt-8 pt-6 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs text-slate-600 print:mt-2.5 print:pt-2 print:gap-4 print:grid-cols-2 print:text-[10px] print:break-inside-avoid">
-          <div className="space-y-1.5 print:space-y-0.5">
-            <h3 className="font-bold text-[11px] uppercase tracking-wider text-slate-900 print:text-[9.5px]">
-              Bank Payment Details
-            </h3>
-            <p><span className="text-slate-400">Bank:</span> <strong className="text-slate-800">{payment.bankName}</strong></p>
-            <p><span className="text-slate-400">Account Name:</span> {payment.accountName}</p>
-            <p><span className="text-slate-400">Account No:</span> <span className="font-mono font-bold text-slate-800">{payment.accountNumber}</span></p>
-            <p><span className="text-slate-400">Branch:</span> {payment.branch}</p>
-            {payment.routingNumber && <p><span className="text-slate-400">Routing No:</span> <span className="font-mono">{payment.routingNumber}</span></p>}
-          </div>
+        {(payment.bankName || payment.accountNumber || payment.bkashNumber || payment.nagadNumber || payment.additionalInstructions) && (
+          <div className="mt-8 pt-6 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs text-slate-600 print:mt-2.5 print:pt-2 print:gap-4 print:grid-cols-2 print:text-[10px] print:break-inside-avoid">
+            {(payment.bankName || payment.accountNumber) && (
+              <div className="space-y-1.5 print:space-y-0.5">
+                <h3 className="font-bold text-[11px] uppercase tracking-wider text-slate-900 print:text-[9.5px]">
+                  Bank Payment Details
+                </h3>
+                {payment.bankName && <p><span className="text-slate-400">Bank:</span> <strong className="text-slate-800">{payment.bankName}</strong></p>}
+                {payment.accountName && <p><span className="text-slate-400">Account Name:</span> {payment.accountName}</p>}
+                {payment.accountNumber && <p><span className="text-slate-400">Account No:</span> <span className="font-mono font-bold text-slate-800">{payment.accountNumber}</span></p>}
+                {payment.branch && <p><span className="text-slate-400">Branch:</span> {payment.branch}</p>}
+                {payment.routingNumber && <p><span className="text-slate-400">Routing No:</span> <span className="font-mono">{payment.routingNumber}</span></p>}
+              </div>
+            )}
 
-          <div className="space-y-1.5 print:space-y-0.5">
-            <h3 className="font-bold text-[11px] uppercase tracking-wider text-slate-900 print:text-[9.5px]">
-              Mobile Banking (MFS)
-            </h3>
-            {payment.bkashNumber && (
-              <p><span className="text-slate-400">bKash:</span> <span className="font-mono font-semibold text-slate-800">{payment.bkashNumber}</span></p>
-            )}
-            {payment.nagadNumber && (
-              <p><span className="text-slate-400">Nagad:</span> <span className="font-mono font-semibold text-slate-800">{payment.nagadNumber}</span></p>
-            )}
-            {payment.additionalInstructions && (
-              <p className="text-[11px] text-slate-500 pt-1 leading-normal italic print:text-[9.5px] print:pt-0.5">{payment.additionalInstructions}</p>
+            {(payment.bkashNumber || payment.nagadNumber || payment.additionalInstructions) && (
+              <div className="space-y-1.5 print:space-y-0.5">
+                <h3 className="font-bold text-[11px] uppercase tracking-wider text-slate-900 print:text-[9.5px]">
+                  {payment.bkashNumber || payment.nagadNumber ? 'Mobile Banking (MFS)' : 'Payment Instructions'}
+                </h3>
+                {payment.bkashNumber && (
+                  <p><span className="text-slate-400">bKash:</span> <span className="font-mono font-semibold text-slate-800">{payment.bkashNumber}</span></p>
+                )}
+                {payment.nagadNumber && (
+                  <p><span className="text-slate-400">Nagad:</span> <span className="font-mono font-semibold text-slate-800">{payment.nagadNumber}</span></p>
+                )}
+                {payment.additionalInstructions && (
+                  <p className="text-[11px] text-slate-500 pt-1 leading-normal italic print:text-[9.5px] print:pt-0.5">{payment.additionalInstructions}</p>
+                )}
+              </div>
             )}
           </div>
-        </div>
+        )}
 
         {/* Notes & Terms */}
         {(invoice.notes || invoice.terms) && (
@@ -271,7 +279,7 @@ export const CodenestModern: React.FC<TemplateProps> = ({ invoice }) => {
         <div className="flex justify-between items-end">
           <div className="text-[11px] text-slate-400 print:text-[9px]">
             <p className="font-semibold text-slate-700">{company.name} — {company.tagline}</p>
-            <p>{company.website} • {company.email} • {company.phone}</p>
+            <p>{[company.website, company.email, company.phone].filter(Boolean).join(' • ')}</p>
           </div>
 
           <div className="text-right">

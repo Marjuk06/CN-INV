@@ -225,8 +225,8 @@ export const InvoiceProvider: React.FC<{ children: ReactNode }> = ({ children })
         remainingBalance: totals.grandTotal,
         notes: settings.defaultNotes,
         terms: settings.defaultTerms,
-        authorizedBy: 'Syed Marjuk',
-        designation: 'Managing Director & Lead Architect',
+        authorizedBy: 'Marjuk Amin',
+        designation: 'Software Developer',
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       }
@@ -535,7 +535,7 @@ export const InvoiceProvider: React.FC<{ children: ReactNode }> = ({ children })
     setServices(storageService.getServices())
     setInvoices(storageService.getInvoices())
     setActiveInvoice(null)
-    success('Application reset to Codenest demo data.')
+    success('Workspace reset to Marjuk Amin default data.')
   }, [success])
 
   const clearAllData = useCallback(() => {

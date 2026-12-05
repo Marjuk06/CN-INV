@@ -97,10 +97,10 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
       {/* Header bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+          <h1 className="text-xl sm:text-2xl font-bold text-zinc-950 dark:text-white">
             Invoices Directory
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="text-xs text-zinc-500 dark:text-[#a69096] mt-0.5">
             Create, track, filter, and manage all client invoices
           </p>
         </div>
@@ -108,7 +108,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
         <button
           type="button"
           onClick={onCreateInvoice}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold rounded-xl shadow-sm shadow-sky-600/20 transition-all hover:shadow"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-brand-primary hover:bg-brand-hover text-white text-xs font-semibold rounded-xl shadow-sm shadow-brand-glow transition-all hover:shadow"
         >
           <Plus className="w-4 h-4" />
           <span>New Invoice</span>
@@ -116,23 +116,23 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="bg-white/70 dark:bg-slate-900/60 backdrop-blur-lg rounded-2xl border border-slate-200/60 dark:border-slate-800/60 p-4 space-y-4 shadow-lg shadow-slate-900/5">
+      <div className="bg-white/70 dark:bg-[#15060b]/85 backdrop-blur-lg rounded-2xl border border-zinc-200/80 dark:border-[#3b111a] p-4 space-y-4 shadow-lg shadow-black/5">
         <div className="flex flex-col sm:flex-row items-center gap-3">
           {/* Search */}
           <div className="relative flex-1 w-full">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+            <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-2.5" />
             <input
               type="text"
               placeholder="Search by invoice number, client name, company..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-sky-500"
+              className="w-full pl-9 pr-4 py-2 text-xs bg-zinc-50 dark:bg-[#1a060c] border border-zinc-200 dark:border-[#4b1622] rounded-xl text-zinc-950 dark:text-white focus:ring-2 focus:ring-brand-primary"
             />
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto">
-            <Filter className="w-4 h-4 text-slate-400 shrink-0" />
-            <span className="text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">
+            <Filter className="w-4 h-4 text-zinc-400 shrink-0" />
+            <span className="text-xs text-zinc-500 dark:text-[#a69096] whitespace-nowrap">
               {filteredInvoices.length} invoices found
             </span>
           </div>
@@ -147,8 +147,8 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
               onClick={() => setStatusFilter(tab.id)}
               className={`px-3 py-1.5 rounded-lg font-medium whitespace-nowrap transition-colors ${
                 statusFilter === tab.id
-                  ? 'bg-sky-50 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 border border-sky-300 dark:border-sky-800'
-                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent'
+                  ? 'bg-brand-light dark:bg-rose-950/80 text-brand-hover dark:text-rose-300 border border-rose-300 dark:border-rose-800'
+                  : 'text-zinc-600 dark:text-[#a69096] hover:bg-zinc-100 dark:hover:bg-[#220810] border border-transparent'
               }`}
             >
               {tab.label}
@@ -171,13 +171,13 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
           onAction={search ? () => setSearch('') : onCreateInvoice}
         />
       ) : (
-        <div className="bg-white/70 dark:bg-slate-900/60 backdrop-blur-lg rounded-2xl border border-slate-200/60 dark:border-slate-800/60 overflow-hidden shadow-lg shadow-slate-900/5">
+        <div className="bg-white/70 dark:bg-[#15060b]/85 backdrop-blur-lg rounded-2xl border border-zinc-200/80 dark:border-[#3b111a] overflow-hidden shadow-lg shadow-black/5">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-slate-50/50 dark:bg-slate-800/20 backdrop-blur-sm text-[11px] font-semibold uppercase tracking-wider text-slate-400 border-b border-slate-200/50 dark:border-slate-800/50">
+                <tr className="bg-zinc-50/60 dark:bg-[#1a060c]/20 backdrop-blur-sm text-[11px] font-semibold uppercase tracking-wider text-zinc-400 border-b border-zinc-200/70 dark:border-[#3b111a]">
                   <th
-                    className="py-3 px-4 cursor-pointer hover:text-slate-700 dark:hover:text-slate-200 select-none"
+                    className="py-3 px-4 cursor-pointer hover:text-zinc-700 dark:hover:text-[#fcf8f9] select-none"
                     onClick={() => toggleSort('invoiceNumber')}
                   >
                     <div className="flex items-center gap-1.5">
@@ -187,7 +187,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                   </th>
                   <th className="py-3 px-4">Customer</th>
                   <th
-                    className="py-3 px-4 cursor-pointer hover:text-slate-700 dark:hover:text-slate-200 select-none"
+                    className="py-3 px-4 cursor-pointer hover:text-zinc-700 dark:hover:text-[#fcf8f9] select-none"
                     onClick={() => toggleSort('date')}
                   >
                     <div className="flex items-center gap-1.5">
@@ -196,7 +196,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                     </div>
                   </th>
                   <th
-                    className="py-3 px-4 text-right cursor-pointer hover:text-slate-700 dark:hover:text-slate-200 select-none"
+                    className="py-3 px-4 text-right cursor-pointer hover:text-zinc-700 dark:hover:text-[#fcf8f9] select-none"
                     onClick={() => toggleSort('grandTotal')}
                   >
                     <div className="flex items-center justify-end gap-1.5">
@@ -205,7 +205,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                     </div>
                   </th>
                   <th
-                    className="py-3 px-4 text-center cursor-pointer hover:text-slate-700 dark:hover:text-slate-200 select-none"
+                    className="py-3 px-4 text-center cursor-pointer hover:text-zinc-700 dark:hover:text-[#fcf8f9] select-none"
                     onClick={() => toggleSort('status')}
                   >
                     <div className="flex items-center justify-center gap-1.5">
@@ -216,32 +216,32 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-zinc-100 dark:divide-[#3b111a]">
                 {filteredInvoices.map((inv) => (
                   <tr
                     key={inv.id}
-                    className="hover:bg-slate-50/60 dark:hover:bg-slate-800/30 transition-colors group cursor-pointer"
+                    className="hover:bg-zinc-50/60 dark:hover:bg-[#220810]/30 transition-colors group cursor-pointer"
                     onClick={() => onSelectInvoice(inv)}
                   >
-                    <td className="py-3.5 px-4 font-mono font-bold text-slate-900 dark:text-white">
+                    <td className="py-3.5 px-4 font-mono font-bold text-zinc-950 dark:text-white">
                       {inv.invoiceNumber}
                     </td>
                     <td className="py-3.5 px-4">
-                      <div className="font-semibold text-slate-900 dark:text-white">
+                      <div className="font-semibold text-zinc-950 dark:text-white">
                         {inv.customerSnapshot.name}
                       </div>
                       {inv.customerSnapshot.companyName && (
-                        <div className="text-[11px] text-slate-400">
+                        <div className="text-[11px] text-zinc-400">
                           {inv.customerSnapshot.companyName}
                         </div>
                       )}
                     </td>
-                    <td className="py-3.5 px-4 text-slate-600 dark:text-slate-400">
+                    <td className="py-3.5 px-4 text-zinc-600 dark:text-[#a69096]">
                       <div>{inv.date}</div>
-                      <div className="text-[10px] text-slate-400">Due: {inv.dueDate}</div>
+                      <div className="text-[10px] text-zinc-400">Due: {inv.dueDate}</div>
                     </td>
                     <td className="py-3.5 px-4 text-right">
-                      <div className="font-mono font-bold text-slate-900 dark:text-white">
+                      <div className="font-mono font-bold text-zinc-950 dark:text-white">
                         {formatCurrency(inv.grandTotal, inv.currency)}
                       </div>
                       {inv.paidAmount > 0 && inv.remainingBalance > 0 && (
@@ -258,7 +258,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                         <button
                           type="button"
                           onClick={() => onSelectInvoice(inv)}
-                          className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                          className="p-1.5 text-zinc-400 hover:text-zinc-700 dark:hover:text-[#fcf8f9] hover:bg-zinc-100 dark:hover:bg-[#220810] rounded-lg transition-colors"
                           title="Edit"
                         >
                           <Edit className="w-3.5 h-3.5" />
@@ -266,7 +266,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                         <button
                           type="button"
                           onClick={() => onDuplicateInvoice(inv.id)}
-                          className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                          className="p-1.5 text-zinc-400 hover:text-zinc-700 dark:hover:text-[#fcf8f9] hover:bg-zinc-100 dark:hover:bg-[#220810] rounded-lg transition-colors"
                           title="Duplicate"
                         >
                           <Copy className="w-3.5 h-3.5" />
@@ -274,7 +274,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                         <button
                           type="button"
                           onClick={() => onShareInvoice(inv)}
-                          className="p-1.5 text-slate-400 hover:text-sky-600 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                          className="p-1.5 text-zinc-400 hover:text-brand-primary hover:bg-zinc-100 dark:hover:bg-[#220810] rounded-lg transition-colors"
                           title="Share"
                         >
                           <Share2 className="w-3.5 h-3.5" />
@@ -282,7 +282,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                         <button
                           type="button"
                           onClick={() => onDownloadPDF(inv)}
-                          className="p-1.5 text-slate-400 hover:text-emerald-600 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                          className="p-1.5 text-zinc-400 hover:text-emerald-600 hover:bg-zinc-100 dark:hover:bg-[#220810] rounded-lg transition-colors"
                           title="Download PDF"
                         >
                           <Download className="w-3.5 h-3.5" />
@@ -290,7 +290,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                         <button
                           type="button"
                           onClick={() => setDeleteTargetId(inv.id)}
-                          className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                          className="p-1.5 text-zinc-400 hover:text-rose-600 hover:bg-zinc-100 dark:hover:bg-[#220810] rounded-lg transition-colors"
                           title="Delete"
                         >
                           <Trash2 className="w-3.5 h-3.5" />

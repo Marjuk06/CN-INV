@@ -28,22 +28,22 @@ export const Topbar: React.FC<TopbarProps> = ({
   const { title, subtitle } = titles[currentTab] || { title: 'Workspace', subtitle: '' }
 
   return (
-    <header className="no-print h-16 bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border-b border-slate-200/50 dark:border-slate-800/50 px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
+    <header className="no-print h-16 bg-white/80 dark:bg-[#15060b]/85 backdrop-blur-xl border-b border-zinc-200/70 dark:border-[#3b111a] px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
       <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={onOpenMobileMenu}
-          className="lg:hidden p-2 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+          className="lg:hidden p-2 text-zinc-500 hover:text-zinc-800 dark:hover:text-[#fcf8f9] rounded-lg hover:bg-zinc-100 dark:hover:bg-[#220810]"
           aria-label="Open navigation menu"
         >
           <Menu className="w-5 h-5" />
         </button>
 
         <div>
-          <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-tight">
+          <h2 className="text-sm sm:text-base font-bold text-zinc-950 dark:text-white leading-tight">
             {title}
           </h2>
-          <p className="text-[11px] text-slate-400 hidden sm:block leading-none mt-0.5">
+          <p className="text-[11px] text-zinc-400 hidden sm:block leading-none mt-0.5">
             {subtitle}
           </p>
         </div>
@@ -53,7 +53,7 @@ export const Topbar: React.FC<TopbarProps> = ({
         <button
           type="button"
           onClick={toggleTheme}
-          className="p-2 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          className="p-2 text-zinc-500 hover:text-zinc-800 dark:hover:text-slate-200 rounded-xl hover:bg-zinc-100 dark:hover:bg-[#220810] transition-colors"
           title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
           aria-label="Toggle theme"
         >

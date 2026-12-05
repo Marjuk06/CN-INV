@@ -7,7 +7,7 @@ interface TemplateProps {
   invoice: Invoice
 }
 
-export const CodenestClassic: React.FC<TemplateProps> = ({ invoice }) => {
+export const ClassicTemplate: React.FC<TemplateProps> = ({ invoice }) => {
   const company = invoice.companySnapshot
   const customer = invoice.customerSnapshot
   const payment = invoice.paymentSnapshot
@@ -33,7 +33,7 @@ export const CodenestClassic: React.FC<TemplateProps> = ({ invoice }) => {
               <div className="text-xs font-sans text-slate-600 leading-normal print:text-[10px] print:leading-tight">
                 <p className="font-semibold text-slate-800">{company.tagline}</p>
                 <p>{company.address}, {company.city}</p>
-                <p>{company.phone} | {company.email}</p>
+                <p>{[company.phone, company.email].filter(Boolean).join(' | ')}</p>
                 {company.binVat && <p>VAT Reg: {company.binVat} {company.tin && `| TIN: ${company.tin}`}</p>}
               </div>
             </div>
@@ -188,7 +188,7 @@ export const CodenestClassic: React.FC<TemplateProps> = ({ invoice }) => {
             <h4 className="font-bold text-slate-800 uppercase tracking-wider mb-1 print:text-[9.5px] print:mb-0.5">
               Payment Instructions
             </h4>
-            <p>Bank: <strong>{payment.bankName}</strong></p>
+            {payment.bankName && <p>Bank: <strong>{payment.bankName}</strong></p>}
             <p>A/C Name: {payment.accountName}</p>
             <p>A/C No: <strong className="font-mono">{payment.accountNumber}</strong></p>
             <p>Branch: {payment.branch} | Routing: {payment.routingNumber}</p>

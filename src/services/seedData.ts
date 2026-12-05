@@ -1,117 +1,109 @@
 import { Company, Customer, Invoice, InvoiceSettings, PaymentSettings, Service } from '../types/invoice'
-import { amountToWords } from './currency'
 
-export const DEFAULT_LOGO_SVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" fill="none"><rect width="48" height="48" y="8" rx="12" fill="%230284C7"/><path d="M18 25L27 32L18 39" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 39H36" stroke="white" stroke-width="3.5" stroke-linecap="round"/><text x="60" y="38" fill="%230F172A" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-weight="800" font-size="25" letter-spacing="-0.5">CODENEST</text><text x="61" y="50" fill="%230284C7" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-weight="600" font-size="9" letter-spacing="1.5">SOFTWARE &amp; APPS</text></svg>`
+export const DEFAULT_LOGO_URL = '/logo_marjukamin_light.png'
 
 export const DEFAULT_COMPANY: Company = {
-  name: 'Codenest',
-  tagline: 'Software • Web • App Development',
-  logoUrl: DEFAULT_LOGO_SVG,
-  address: 'Level 5, Suite 502, BDBL Bhaban, 12 Kazi Nazrul Islam Avenue, Karwan Bazar',
-  city: 'Dhaka 1215',
+  name: 'Marjuk Amin',
+  tagline: 'Software Developer • Full-Stack Web & App Solutions',
+  logoUrl: DEFAULT_LOGO_URL,
+  address: 'Dhaka',
+  city: 'Dhaka',
   country: 'Bangladesh',
-  phone: '+880 1711-000000',
-  email: 'billing@codenest.dev',
-  website: 'https://codenest.dev',
-  businessRegNo: 'TRAD/DSCC/024892/2024',
-  tin: '459021884102',
-  binVat: '003892184-0102',
+  phone: '',
+  email: 'contact@marjukamin.com',
+  website: 'https://marjukamin.com',
+  businessRegNo: '',
+  tin: '',
+  binVat: '',
+  primaryColor: '#8E162B',
+  documentTitle: 'INVOICE',
 }
 
 export const DEFAULT_PAYMENT_SETTINGS: PaymentSettings = {
-  bankName: 'The City Bank PLC',
-  accountName: 'Codenest Technologies Ltd.',
-  accountNumber: '1502938475001',
-  branch: 'Dhanmondi Branch, Dhaka',
-  routingNumber: '225261389',
-  bkashNumber: '+880 1711-000000 (Merchant)',
-  nagadNumber: '+880 1711-000000 (Merchant)',
-  additionalInstructions: 'Please state invoice number as reference. Send deposit slips to billing@codenest.dev',
+  bankName: '',
+  accountName: 'Marjuk Amin',
+  accountNumber: '',
+  branch: '',
+  routingNumber: '',
+  bkashNumber: '',
+  nagadNumber: '',
+  additionalInstructions:
+    'Please mention the invoice number as payment reference. Send payment confirmation to contact@marjukamin.com',
 }
 
 export const DEFAULT_INVOICE_SETTINGS: InvoiceSettings = {
   defaultCurrency: 'BDT',
-  taxEnabled: true,
+  taxEnabled: false,
   defaultTaxLabel: 'VAT',
-  defaultTaxRate: 5,
+  defaultTaxRate: 0,
   defaultPaymentTerms: 'Due within 7 days from invoice date',
-  defaultNotes: 'Thank you for choosing Codenest. We appreciate your business and trust in our digital craftsmanship.',
+  defaultNotes:
+    'Thank you for your business! Looking forward to continuing our collaboration.',
   defaultTerms: `1. Payment is due within 7 days of invoice issuance.
-2. Deliverables are governed by project scope agreements and milestones.
-3. Final source code and administrative credentials are transferred upon full settlement.
-4. Late payments may attract a standard service charge of 1.5% per billing cycle.`,
-  defaultTemplate: 'codenest-modern',
+2. Deliverables are governed by the agreed project scope and milestones.
+3. Final source code and administrative credentials are transferred upon full settlement.`,
+  defaultTemplate: 'modern',
   invoicePrefix: 'INV',
-  nextInvoiceNumber: 4,
+  nextInvoiceNumber: 1,
   yearFormat: 'YYYY',
-  primaryColor: '#0284c7',
-  documentTitle: 'TAX INVOICE',
+  primaryColor: '#8E162B',
+  documentTitle: 'INVOICE',
 }
 
 export const SEED_SERVICES: Service[] = [
   {
     id: 'srv-1',
-    name: 'Website Development',
-    description: 'Corporate responsive web portal with Next.js, custom CMS integration, and SEO optimization.',
-    defaultPrice: 80000,
-    defaultTax: 5,
+    name: 'Full-Stack Web Development',
+    description:
+      'Modern responsive web application built with Next.js, React, TypeScript, and Tailwind CSS.',
+    defaultPrice: 50000,
+    defaultTax: 0,
     unit: 'project',
   },
   {
     id: 'srv-2',
-    name: 'Web Application Development',
-    description: 'Custom full-stack web application with React, Node.js API, PostgreSQL database & cloud infrastructure.',
-    defaultPrice: 150000,
-    defaultTax: 5,
+    name: 'Android App Development',
+    description:
+      'Native Android application with Kotlin, offline-first local storage, and Google Play deployment.',
+    defaultPrice: 80000,
+    defaultTax: 0,
     unit: 'project',
   },
   {
     id: 'srv-3',
-    name: 'Android / Mobile App Development',
-    description: 'Native Android & cross-platform Flutter mobile application with push notifications & offline sync.',
-    defaultPrice: 180000,
-    defaultTax: 5,
+    name: 'Desktop Software & Utilities',
+    description:
+      'Local-first desktop software, automation tools, and secure client-side utilities.',
+    defaultPrice: 40000,
+    defaultTax: 0,
     unit: 'project',
   },
   {
     id: 'srv-4',
-    name: 'UI/UX Design',
-    description: 'Comprehensive design sprint, user journey mapping, high-fidelity Figma components & interactive prototype.',
-    defaultPrice: 35000,
-    defaultTax: 5,
+    name: 'UI/UX & Brand Interface Design',
+    description:
+      'Clean, human-centered UI design system, interactive prototypes, and responsive layouts.',
+    defaultPrice: 20000,
+    defaultTax: 0,
     unit: 'project',
   },
   {
     id: 'srv-5',
-    name: 'Custom Software Solutions',
-    description: 'Enterprise ERP modules, inventory management and automated workflow engine.',
-    defaultPrice: 220000,
-    defaultTax: 5,
-    unit: 'project',
-  },
-  {
-    id: 'srv-6',
-    name: 'Maintenance & Support',
-    description: 'Monthly 24/7 uptime monitoring, server security hardening, regular patch deployments and priority support.',
-    defaultPrice: 15000,
-    defaultTax: 5,
+    name: 'Maintenance & Technical Support',
+    description:
+      'Ongoing performance optimization, security updates, bug fixes, and deployment management.',
+    defaultPrice: 10000,
+    defaultTax: 0,
     unit: 'month',
   },
   {
-    id: 'srv-7',
-    name: 'Hosting & Deployment',
-    description: 'Production cloud infrastructure orchestration with Docker, Kubernetes, SSL and automated CI/CD pipeline.',
-    defaultPrice: 25000,
-    defaultTax: 5,
-    unit: 'project',
-  },
-  {
-    id: 'srv-8',
-    name: 'Consultation & Architecture',
-    description: 'Technical architecture review, code audit, scalability roadmap and database optimization.',
-    defaultPrice: 20000,
-    defaultTax: 5,
-    unit: 'project',
+    id: 'srv-6',
+    name: 'Technical Consultation',
+    description:
+      'Architecture review, code audit, scalability planning, and technical advisory.',
+    defaultPrice: 5000,
+    defaultTax: 0,
+    unit: 'hour',
   },
 ]
 
