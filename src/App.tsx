@@ -11,6 +11,7 @@ import { InvoiceList } from './components/invoice/InvoiceList'
 import { InvoiceEditor } from './components/invoice/InvoiceEditor'
 import { CustomerList } from './components/customers/CustomerList'
 import { ServiceList } from './components/services/ServiceList'
+import { MailHubView } from './components/mail/MailHubView'
 import { TemplateGallery } from './components/templates/TemplateGallery'
 import { SettingsView } from './components/settings/SettingsView'
 import { PublicInvoiceView } from './components/public/PublicInvoiceView'
@@ -67,6 +68,8 @@ const AppContent: React.FC = () => {
         setCurrentTab('customers')
       } else if (hash === '#/services') {
         setCurrentTab('services')
+      } else if (hash === '#/mail') {
+        setCurrentTab('mail')
       } else if (hash === '#/templates') {
         setCurrentTab('templates')
       } else if (hash === '#/settings') {
@@ -189,6 +192,8 @@ const AppContent: React.FC = () => {
           onDeleteService={deleteService}
         />
       )}
+
+      {currentTab === 'mail' && <MailHubView />}
 
       {currentTab === 'templates' && <TemplateGallery />}
 

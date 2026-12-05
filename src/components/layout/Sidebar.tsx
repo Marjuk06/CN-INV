@@ -14,9 +14,10 @@ import {
   Moon,
   Building2,
   X,
+  Mail,
 } from 'lucide-react'
 
-export type NavTab = 'dashboard' | 'invoices' | 'customers' | 'services' | 'templates' | 'settings'
+export type NavTab = 'dashboard' | 'invoices' | 'customers' | 'services' | 'mail' | 'templates' | 'settings'
 
 interface SidebarProps {
   currentTab: NavTab
@@ -46,6 +47,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     },
     { id: 'customers', label: 'Customers', icon: <Users className="w-4 h-4" /> },
     { id: 'services', label: 'Services', icon: <Layers className="w-4 h-4" /> },
+    { id: 'mail', label: 'Client Mail', icon: <Mail className="w-4 h-4" /> },
     { id: 'templates', label: 'Templates', icon: <Palette className="w-4 h-4" /> },
     { id: 'settings', label: 'Settings', icon: <Settings className="w-4 h-4" /> },
   ]

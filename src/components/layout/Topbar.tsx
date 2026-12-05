@@ -21,6 +21,7 @@ export const Topbar: React.FC<TopbarProps> = ({
     invoices: { title: 'Invoices', subtitle: 'Invoice management' },
     customers: { title: 'Customers', subtitle: 'Client profiles' },
     services: { title: 'Services Catalog', subtitle: 'Development offerings' },
+    mail: { title: 'Client Mail', subtitle: 'Domain, hosting & live updates' },
     templates: { title: 'Invoice Templates', subtitle: 'A4 design gallery' },
     settings: { title: 'Settings', subtitle: 'System preferences' },
   }
