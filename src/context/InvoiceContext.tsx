@@ -349,11 +349,15 @@ export const InvoiceProvider: React.FC<{ children: ReactNode }> = ({ children })
             setActiveInvoice(merged)
           }
 
+          if (user?.id) {
+            supabaseSync.upsertInvoice(user.id, merged)
+          }
+
           return merged
         })
       )
     },
-    [activeInvoice, settings]
+    [activeInvoice, settings, user?.id]
   )
 
   const deleteInvoice = useCallback(
